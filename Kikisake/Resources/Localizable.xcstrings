@@ -185,6 +185,12 @@
     },
     "【Kikisake 産地バッジ】%@の「%@」（%@）を獲得しました！（%d/%d種達成） #Kikisake" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "【Kikisake Region Badge】Unlocked \\\"%2$@\\\" (%3$@) for %1$@! (%4$d/%5$d types) #Kikisake"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "new",
@@ -281,35 +287,31 @@
         }
       }
     },
-    "%@ • %@ランク達成" : {
-      "extractionState" : "stale",
+    "%@ • %d / %d 種達成 (%.0f%%)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ • %2$@ Rank Achieved"
+            "value" : "%1$@ • %2$d / %3$d Types (%4$.0f%)"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ • %2$@ランク達成"
-          }
-        }
-      }
-    },
-    "%@ • %d / %d 種達成 (%.0f%%)" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ • %2$d / %3$d 種達成 (%4$.0f%%)"
+            "state" : "translated",
+            "value" : "%1$@ • %2$d / %3$d 種達成 (%4$.0f％)"
           }
         }
       }
     },
     "%@ エクスプローラー" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Explorer"
+          }
+        }
+      }
     },
     "%@ で買い切る（永久利用）" : {
       "localizations" : {
@@ -332,16 +334,44 @@
       }
     },
     "%@ バッジ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Badge"
+          }
+        }
+      }
     },
     "%@ ファースト・ステップ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ First Step"
+          }
+        }
+      }
     },
     "%@ 完全制覇マスター" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Completion Master"
+          }
+        }
+      }
     },
     "%@ 熟練ハンター" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Seasoned Hunter"
+          }
+        }
+      }
     },
     "%@: %@" : {
       "localizations" : {
@@ -391,19 +421,39 @@
     },
     "%@の図鑑を %d/%d 種類（%.0f%%）達成" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$d/%3$d (%4$.0f%%) of %1$@ Collection Completed"
+          }
+        },
         "ja" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@の図鑑を %2$d/%3$d 種類（%4$.0f%%）達成"
+            "state" : "translated",
+            "value" : "%1$@の図鑑を %2$d/%3$d 種類（%4$.0f％）達成"
           }
         }
       }
     },
     "%@の図鑑項目を1種以上記録すると、最初のブロンズバッジが解除され、SNSでシェアできるようになります！" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log at least 1 item in the %@ collection to unlock your first Bronze badge and share it on SNS!"
+          }
+        }
+      }
     },
     "%@の図鑑項目を見る" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View %@ Collection Items"
+          }
+        }
+      }
     },
     "%@の称号ランク一覧" : {
       "localizations" : {
@@ -426,7 +476,14 @@
       }
     },
     "%@の達成ステージ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Milestone Tier"
+          }
+        }
+      }
     },
     "%@産の「%@」系のお酒を記録してみましょう。" : {
       "localizations" : {
@@ -538,6 +595,12 @@
     },
     "%lld / %lld %@" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld %3$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "new",
@@ -548,6 +611,12 @@
     },
     "%lld/%lld" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "new",
@@ -629,10 +698,30 @@
       }
     },
     "1種以上でブロンズ、50%以上でシルバー、80%以上でゴールド、100%コンプリートでプラチナバッジが解除されます。" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Bronze at 1+ type, Silver at 50%+, Gold at 80%+, and Platinum at 100% completion."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1種以上でブロンズ、50％以上でシルバー、80％以上でゴールド、100％コンプリートでプラチナバッジが解除されます。"
+          }
+        }
+      }
     },
     "1種以上達成" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1+ Type Achieved"
+          }
+        }
+      }
     },
     "02" : {
       "localizations" : {
@@ -655,7 +744,20 @@
       }
     },
     "100% 完全制覇" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100% Complete"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100％ 完全制覇"
+          }
+        }
+      }
     },
     "Analytics - 自らの「味覚の好み」を深く知る" : {
       "localizations" : {
@@ -798,15 +900,11 @@
       }
     },
     "Kikisake バッジ獲得" : {
-
-    },
-    "Kikisake 称号獲得" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kikisake Title Unlocked"
+            "value" : "Kikisake Badge Unlocked"
           }
         }
       }
@@ -942,18 +1040,21 @@
       }
     },
     "SNSでバッジカードをシェア" : {
-
-    },
-    "SNSで産地バッジをシェア" : {
-
-    },
-    "SNSで称号カードをシェア" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share Title Card on SNS"
+            "value" : "Share Badge Card on SNS"
+          }
+        }
+      }
+    },
+    "SNSで産地バッジをシェア" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Region Badge on SNS"
           }
         }
       }
@@ -2911,7 +3012,14 @@
       }
     },
     "クラフトビア・グランドマスター" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Craft Beer Grandmaster"
+          }
+        }
+      }
     },
     "クラフトビア・ビギナー" : {
       "localizations" : {
@@ -2924,7 +3032,14 @@
       }
     },
     "グランド・サケ・マスター" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grand Sake Master"
+          }
+        }
+      }
     },
     "クリームチーズ" : {
       "localizations" : {
@@ -5227,7 +5342,14 @@
       }
     },
     "タップで詳細・図鑑へ移動" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to View Details & Collection"
+          }
+        }
+      }
     },
     "タナ" : {
       "localizations" : {
@@ -6690,7 +6812,14 @@
       }
     },
     "バッジ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badges"
+          }
+        }
+      }
     },
     "パッションフルーツ" : {
       "localizations" : {
@@ -8729,10 +8858,24 @@
       }
     },
     "マスター・オブ・ワイン" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Master of Wine"
+          }
+        }
+      }
     },
     "まだ産地バッジを解除していません" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Region Badges Unlocked Yet"
+          }
+        }
+      }
     },
     "まだ称号を獲得していません" : {
       "localizations" : {
@@ -10201,7 +10344,14 @@
       }
     },
     "ワイン図鑑の領域を極めた至高の称号" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supreme title for mastering the wine collection"
+          }
+        }
+      }
     },
     "ワイン詳細" : {
       "localizations" : {
@@ -11254,7 +11404,14 @@
       }
     },
     "全国の酒米と銘醸地を極めし称号" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title for mastering sake rice varieties and premier brewing regions nationwide"
+          }
+        }
+      }
     },
     "全期間" : {
       "localizations" : {
@@ -12397,7 +12554,14 @@
       }
     },
     "図鑑達成" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collection Progress"
+          }
+        }
+      }
     },
     "図鑑達成数" : {
       "localizations" : {
@@ -12750,7 +12914,14 @@
       }
     },
     "多彩なスタイルと醸造国を制覇した称号" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title for conquering diverse styles and brewing countries"
+          }
+        }
+      }
     },
     "多摩 (福生・あきる野・青梅)" : {
       "localizations" : {
@@ -14329,7 +14500,14 @@
       }
     },
     "未解除" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        }
+      }
     },
     "未設定" : {
       "localizations" : {
@@ -15712,7 +15890,14 @@
       }
     },
     "産地バッジシェア" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Region Badge"
+          }
+        }
+      }
     },
     "産地や品種・米・スタイルの絞り込み条件を変更してみてください。" : {
       "localizations" : {
@@ -15725,7 +15910,14 @@
       }
     },
     "産地別アチーブメントバッジ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Region Achievement Badges"
+          }
+        }
+      }
     },
     "田中六五 などの福岡産雄町酒" : {
       "localizations" : {
@@ -16474,7 +16666,14 @@
       }
     },
     "称号ランクバッジ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rank Badges"
+          }
+        }
+      }
     },
     "移動先の選択" : {
       "localizations" : {
@@ -17323,7 +17522,14 @@
       }
     },
     "表示日" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date Shown"
+          }
+        }
+      }
     },
     "表示色一覧 (%@)" : {
       "localizations" : {
@@ -17496,7 +17702,14 @@
       }
     },
     "解除済み産地バッジ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked Region Badges"
+          }
+        }
+      }
     },
     "言語 / Language" : {
       "localizations" : {
@@ -18005,24 +18218,46 @@
       }
     },
     "達成" : {
-
-    },
-    "達成日" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlocked Date"
+            "value" : "Completed"
           }
         }
       }
     },
     "達成率 50% 以上" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50%+ Completed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "達成率 50％ 以上"
+          }
+        }
+      }
     },
     "達成率 80% 以上" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "80%+ Completed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "達成率 80％ 以上"
+          }
+        }
+      }
     },
     "達磨正宗、房島屋 の五百万石" : {
       "localizations" : {
