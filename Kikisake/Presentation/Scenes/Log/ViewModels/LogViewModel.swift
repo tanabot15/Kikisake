@@ -49,8 +49,13 @@ public final class LogViewModel {
     public var selectedSection: LogMainSection = .list
     public var listDisplayStyle: ListDisplayStyle = .card
 
-    // Collection book filters
+    // Collection book filters (複数選択対応)
     public var collectionCategoryFilter: BeverageCategory? = nil
+    public var collectionSelectedBadgeGroups: Set<String> = []
+    public var collectionSelectedRegions: Set<String> = []
+    public var collectionSelectedTargetElements: Set<String> = []
+
+    // 既存プロパティ互換用（外部からの単一指定・読み取り用）
     public var collectionRegionFilter: String = ""
     public var collectionTargetRegions: [String] = []
     public var collectionTargetElementFilter: String = ""
@@ -59,6 +64,7 @@ public final class LogViewModel {
     public var selectedCategoryFilter: BeverageCategory? = nil
     public var selectedRatingFilter: Double? = nil
     public var producerFilter: String = ""
+    public var selectedRegions: Set<String> = []
     public var regionFilter: String = ""
     public var vintageFilter: String = ""
     public var minAbv: Double? = nil
@@ -107,15 +113,32 @@ public final class LogViewModel {
 
     public var hasActiveCollectionFilters: Bool {
         collectionCategoryFilter != nil ||
+        !collectionSelectedBadgeGroups.isEmpty ||
+        !collectionSelectedRegions.isEmpty ||
         !collectionRegionFilter.isEmpty ||
         !collectionTargetRegions.isEmpty ||
+        !collectionSelectedTargetElements.isEmpty ||
         !collectionTargetElementFilter.isEmpty
     }
 
     public func resetCollectionFilters() {
         collectionCategoryFilter = nil
+        collectionSelectedBadgeGroups.removeAll()
+        collectionSelectedRegions.removeAll()
+        collectionSelectedTargetElements.removeAll()
         collectionRegionFilter = ""
         collectionTargetRegions = []
+        collectionTargetElementFilter = ""
+    }
+
+    /// バッジ画面の「〇〇の図鑑項目を見る」から特定グループで絞り込む際のヘルパー
+    public func applyCollectionBadgeGroupFilter(category: BeverageCategory, group: RegionBadgeGroup) {
+        collectionCategoryFilter = category
+        collectionSelectedBadgeGroups = [group.name]
+        collectionSelectedRegions.removeAll()
+        collectionRegionFilter = ""
+        collectionTargetRegions = group.regions
+        collectionSelectedTargetElements.removeAll()
         collectionTargetElementFilter = ""
     }
 
@@ -135,6 +158,7 @@ public final class LogViewModel {
         selectedCategoryFilter != nil ||
         selectedRatingFilter != nil ||
         !producerFilter.isEmpty ||
+        !selectedRegions.isEmpty ||
         !regionFilter.isEmpty ||
         !vintageFilter.isEmpty ||
         minAbv != nil ||
@@ -155,6 +179,7 @@ public final class LogViewModel {
         selectedCategoryFilter = nil
         selectedRatingFilter = nil
         producerFilter = ""
+        selectedRegions.removeAll()
         regionFilter = ""
         vintageFilter = ""
         minAbv = nil
@@ -190,7 +215,7 @@ public final class LogViewModel {
         if !producerFilter.isEmpty, !item.producer.localizedCaseInsensitiveContains(producerFilter) {
             return false
         }
-        if !regionFilter.isEmpty, !item.region.localizedCaseInsensitiveContains(regionFilter) {
+        if !matchesSelectedRegions(itemRegion: item.region) {
             return false
         }
         if !vintageFilter.isEmpty {
@@ -204,6 +229,23 @@ public final class LogViewModel {
             return false
         }
         return true
+    }
+
+    private func matchesSelectedRegions(itemRegion: String) -> Bool {
+        let trimmedSingle = regionFilter.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasMulti = !selectedRegions.isEmpty
+        let hasSingle = !trimmedSingle.isEmpty
+
+        if !hasMulti && !hasSingle {
+            return true
+        }
+
+        let matchesMulti = hasMulti && selectedRegions.contains { target in
+            itemRegion.localizedCaseInsensitiveContains(target) || target.localizedCaseInsensitiveContains(itemRegion)
+        }
+        let matchesSingle = hasSingle && itemRegion.localizedCaseInsensitiveContains(trimmedSingle)
+
+        return matchesMulti || matchesSingle
     }
 
     private func matchesTastingFilters(log: TastingLog) -> Bool {

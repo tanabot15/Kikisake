@@ -365,10 +365,8 @@ public struct AchievementBadgesView: View {
                     }
 
                     Button {
-                        logViewModel.collectionCategoryFilter = badge.category
-                        logViewModel.collectionTargetRegions = badge.regions
-                        logViewModel.collectionRegionFilter = badge.regions.count == 1 ? badge.regions[0] : ""
-                        logViewModel.collectionTargetElementFilter = ""
+                        let group = RegionBadgeGroup(name: badge.groupName, regions: badge.regions)
+                        logViewModel.applyCollectionBadgeGroupFilter(category: badge.category, group: group)
                         collectionViewModel.selectedCategory = badge.category
                         logViewModel.selectedSection = .collectionBook
                         selectedRegionBadge = nil

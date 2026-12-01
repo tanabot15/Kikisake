@@ -609,23 +609,6 @@
         }
       }
     },
-    "%lld/%lld" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld/%2$lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld/%2$lld"
-          }
-        }
-      }
-    },
     "%lld%%" : {
       "localizations" : {
         "en" : {
@@ -1313,7 +1296,14 @@
       }
     },
     "アフリカ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Africa"
+          }
+        }
+      }
     },
     "アプリコット" : {
       "localizations" : {
@@ -1711,6 +1701,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inishie no Mai"
+          }
+        }
+      }
+    },
+    "イベリア半島" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iberian Peninsula"
           }
         }
       }
@@ -2316,7 +2316,14 @@
       }
     },
     "オセアニア" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oceania"
+          }
+        }
+      }
     },
     "オニオン・スキン" : {
       "localizations" : {
@@ -6838,6 +6845,16 @@
         }
       }
     },
+    "バッジ区分・産地グループ（複数選択可）" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge Type & Region Group (Multiple)"
+          }
+        }
+      }
+    },
     "パッセリーナ" : {
       "localizations" : {
         "en" : {
@@ -9495,7 +9512,14 @@
       }
     },
     "ヨーロッパ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Europe"
+          }
+        }
+      }
     },
     "よく予想する品種・スタイル・特定名称" : {
       "localizations" : {
@@ -10644,7 +10668,14 @@
       }
     },
     "中国・四国" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chugoku & Shikoku"
+          }
+        }
+      }
     },
     "中央 (秋田)" : {
       "localizations" : {
@@ -10777,7 +10808,14 @@
       }
     },
     "九州・沖縄" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kyushu & Okinawa"
+          }
+        }
+      }
     },
     "九頭竜" : {
       "localizations" : {
@@ -11930,7 +11968,14 @@
       }
     },
     "北海道・東北" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hokkaido & Tohoku"
+          }
+        }
+      }
     },
     "北海道の冷涼な気候で育つ力強い赤 (宝水ワイナリー)" : {
       "localizations" : {
@@ -11953,7 +11998,14 @@
       }
     },
     "北米" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "North America"
+          }
+        }
+      }
     },
     "北総 (佐原・成田)" : {
       "localizations" : {
@@ -11966,7 +12018,14 @@
       }
     },
     "北陸・甲信越" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hokuriku & Koshinetsu"
+          }
+        }
+      }
     },
     "匠の利き酒マスター" : {
       "localizations" : {
@@ -12119,7 +12178,14 @@
       }
     },
     "南米" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "South America"
+          }
+        }
+      }
     },
     "南西地方 (シュッド・ウエスト)" : {
       "localizations" : {
@@ -12481,12 +12547,12 @@
         }
       }
     },
-    "品種・米・スタイル" : {
+    "品種・米・スタイル（複数選択可）" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Variety / Rice / Style"
+            "value" : "Varieties, Rice & Styles (Multiple)"
           }
         }
       }
@@ -14158,7 +14224,14 @@
       }
     },
     "新世界" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New World"
+          }
+        }
+      }
     },
     "新政 (No.6等)、一白水成 の秋田酒こまち" : {
       "localizations" : {
@@ -14371,7 +14444,14 @@
       }
     },
     "旧世界" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Old World"
+          }
+        }
+      }
     },
     "旨味" : {
       "localizations" : {
@@ -14774,7 +14854,14 @@
       }
     },
     "東日本" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eastern Japan"
+          }
+        }
+      }
     },
     "東洋美人 (澄川酒造場)、五橋 の西都の雫" : {
       "localizations" : {
@@ -14787,7 +14874,14 @@
       }
     },
     "東海" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tokai"
+          }
+        }
+      }
     },
     "東部 (沼津・富士)" : {
       "localizations" : {
@@ -15030,7 +15124,14 @@
       }
     },
     "欧州（その他）" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Europe"
+          }
+        }
+      }
     },
     "正解率" : {
       "localizations" : {
@@ -15802,12 +15903,12 @@
         }
       }
     },
-    "生産地 (例: ボルドー, 新潟)" : {
+    "生産地（複数選択可）" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Origin (e.g., Bordeaux, Niigata)"
+            "value" : "Origins (Multiple)"
           }
         }
       }
@@ -15918,6 +16019,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Region (e.g., Bordeaux, Akita)"
+          }
+        }
+      }
+    },
+    "産地（複数選択可）" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regions (Multiple)"
           }
         }
       }
@@ -17665,7 +17776,14 @@
       }
     },
     "西日本" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Western Japan"
+          }
+        }
+      }
     },
     "西条 (東広島)" : {
       "localizations" : {
@@ -17743,6 +17861,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unlock Hint"
+          }
+        }
+      }
+    },
+    "解除" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock"
           }
         }
       }
@@ -18128,7 +18256,14 @@
       }
     },
     "近畿" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kinki"
+          }
+        }
+      }
     },
     "追加" : {
       "localizations" : {
@@ -18350,6 +18485,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selected Color:"
+          }
+        }
+      }
+    },
+    "選択可能な生産地がありません" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Origins Available"
           }
         }
       }
@@ -18805,7 +18950,14 @@
       }
     },
     "関東地方" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanto"
+          }
+        }
+      }
     },
     "阿櫻、ゆきの美人 の改良信交" : {
       "localizations" : {

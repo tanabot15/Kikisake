@@ -227,36 +227,43 @@ public struct RegionAchievementBadge: Identifiable, Hashable {
     }
 }
 
-public enum RegionAchievementEvaluator {
-    private struct BadgeGroupDefinition {
-        let name: String
-        let regions: [String]
-    }
+public struct RegionBadgeGroup: Identifiable, Hashable {
+    public var id: String { name }
+    public let name: String
+    public let regions: [String]
 
-    private static let wineGroups: [BadgeGroupDefinition] = [
+    public init(name: String, regions: [String]) {
+        self.name = name
+        self.regions = regions
+    }
+}
+
+public enum RegionAchievementEvaluator {
+    private static let wineGroups: [RegionBadgeGroup] = [
         .init(name: String(localized: "旧世界"), regions: [
             "フランス", "イタリア", "スペイン", "ポルトガル",
             "ドイツ", "オーストリア", "スイス", "ハンガリー",
-            "日本", "ギリシャ", "ジョージア", "レバノン", "イギリス"
+            "ギリシャ", "ジョージア"
         ]),
         .init(name: String(localized: "新世界"), regions: [
             "アメリカ", "カナダ", "チリ", "アルゼンチン",
-            "オーストラリア", "ニュージーランド", "南アフリカ", "ウルグアイ"
+            "オーストラリア", "ニュージーランド", "南アフリカ", "ウルグアイ",
+            "日本", "レバノン", "イギリス"
         ]),
         .init(name: String(localized: "フランス"), regions: ["フランス"]),
         .init(name: String(localized: "イタリア"), regions: ["イタリア"]),
+        .init(name: String(localized: "イベリア半島"), regions: ["スペイン", "ポルトガル"]),
         .init(name: String(localized: "北米"), regions: ["アメリカ", "カナダ"]),
         .init(name: String(localized: "南米"), regions: ["チリ", "アルゼンチン", "ウルグアイ"]),
         .init(name: String(localized: "オセアニア"), regions: ["オーストラリア", "ニュージーランド"]),
         .init(name: String(localized: "欧州（その他）"), regions: [
-            "スペイン", "ポルトガル", "ドイツ", "オーストリア",
-            "スイス", "ハンガリー", "ギリシャ", "ジョージア", "レバノン", "イギリス"
+            "ドイツ", "オーストリア", "スイス", "ハンガリー", "ギリシャ", "ジョージア", "レバノン", "イギリス"
         ]),
         .init(name: String(localized: "日本"), regions: ["日本"]),
         .init(name: String(localized: "アフリカ"), regions: ["南アフリカ"])
     ]
 
-    private static let sakeGroups: [BadgeGroupDefinition] = [
+    private static let sakeGroups: [RegionBadgeGroup] = [
         .init(name: String(localized: "東日本"), regions: [
             "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
             "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
@@ -278,22 +285,26 @@ public enum RegionAchievementEvaluator {
         .init(name: String(localized: "九州・沖縄"), regions: ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"])
     ]
 
-    private static let beerGroups: [BadgeGroupDefinition] = [
+    private static let beerGroups: [RegionBadgeGroup] = [
         .init(name: String(localized: "ヨーロッパ"), regions: ["ドイツ", "チェコ", "ベルギー", "イギリス", "アイルランド", "デンマーク", "エストニア"]),
         .init(name: String(localized: "北米"), regions: ["アメリカ"]),
         .init(name: String(localized: "日本"), regions: ["日本"])
     ]
+
+    public static func groups(for category: BeverageCategory) -> [RegionBadgeGroup] {
+        switch category {
+        case .wine: wineGroups
+        case .sake: sakeGroups
+        case .beer: beerGroups
+        }
+    }
 
     public static func badges(
         for category: BeverageCategory,
         groupedCompletions: [CollectionRegionGroup]
     ) -> [RegionAchievementBadge] {
         let itemsByRegion = Dictionary(uniqueKeysWithValues: groupedCompletions.map { ($0.region, $0.items) })
-        let definitions: [BadgeGroupDefinition] = switch category {
-        case .wine: wineGroups
-        case .sake: sakeGroups
-        case .beer: beerGroups
-        }
+        let definitions = groups(for: category)
 
         return definitions.compactMap { def in
             let entries = def.regions.flatMap { itemsByRegion[$0] ?? [] }

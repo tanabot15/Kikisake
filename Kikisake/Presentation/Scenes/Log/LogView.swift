@@ -72,7 +72,8 @@ public struct LogView: View {
                 LogFilterSheet(
                     viewModel: viewModel,
                     collectionViewModel: collectionViewModel,
-                    currentCollectionCategory: collectionViewModel.selectedCategory,
+                    allLogs: logs,
+                    currentCollectionCategory: logViewModelCurrentCategory,
                     isPro: AppState.shared.isProVersion
                 )
             }
@@ -83,6 +84,10 @@ public struct LogView: View {
             }
             .onAppear(perform: consumePendingNavigationFilters)
         }
+    }
+
+    private var logViewModelCurrentCategory: BeverageCategory {
+        viewModel.collectionCategoryFilter ?? collectionViewModel.selectedCategory
     }
 
     private var sectionPicker: some View {

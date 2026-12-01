@@ -11,17 +11,20 @@ public struct LogFilterSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Bindable var viewModel: LogViewModel
     private let collectionViewModel: CollectionViewModel
+    private let allLogs: [TastingLog]
     private let currentCollectionCategory: BeverageCategory
     private let isPro: Bool
 
     public init(
         viewModel: LogViewModel,
         collectionViewModel: CollectionViewModel = CollectionViewModel(),
+        allLogs: [TastingLog] = [],
         currentCollectionCategory: BeverageCategory = .wine,
         isPro: Bool = AppState.shared.isProVersion
     ) {
         self.viewModel = viewModel
         self.collectionViewModel = collectionViewModel
+        self.allLogs = allLogs
         self.currentCollectionCategory = currentCollectionCategory
         self.isPro = isPro
     }
@@ -39,16 +42,88 @@ public struct LogFilterSheet: View {
         viewModel.collectionCategoryFilter ?? currentCollectionCategory
     }
 
+    private var availableBadgeGroups: [RegionBadgeGroup] {
+        RegionAchievementEvaluator.groups(for: effectiveCollectionCategory)
+    }
+
     private var availableCollectionRegions: [String] {
-        collectionViewModel.availableRegions(for: effectiveCollectionCategory, isPro: isPro)
+        let baseRegions = collectionViewModel.availableRegions(for: effectiveCollectionCategory, isPro: isPro)
+        guard !viewModel.collectionSelectedBadgeGroups.isEmpty else {
+            return baseRegions
+        }
+        let groupRegions = Set(
+            availableBadgeGroups
+                .filter { viewModel.collectionSelectedBadgeGroups.contains($0.name) }
+                .flatMap(\.regions)
+        )
+        return baseRegions.filter { groupRegions.contains($0) }
     }
 
     private var availableCollectionTargetElements: [String] {
-        collectionViewModel.availableTargetElements(
-            for: effectiveCollectionCategory,
-            isPro: isPro,
-            region: viewModel.collectionRegionFilter
-        )
+        var seen = Set<String>()
+        var ordered: [String] = []
+
+        let regionsToCheck: [String] = if !viewModel.collectionSelectedRegions.isEmpty {
+            Array(viewModel.collectionSelectedRegions)
+        } else if !viewModel.collectionSelectedBadgeGroups.isEmpty {
+            Array(Set(
+                availableBadgeGroups
+                    .filter { viewModel.collectionSelectedBadgeGroups.contains($0.name) }
+                    .flatMap(\.regions)
+            ))
+        } else if !viewModel.collectionRegionFilter.isEmpty {
+            [viewModel.collectionRegionFilter]
+        } else {
+            [""]
+        }
+
+        for region in regionsToCheck {
+            let elements = collectionViewModel.availableTargetElements(
+                for: effectiveCollectionCategory,
+                isPro: isPro,
+                region: region
+            )
+            for element in elements where seen.insert(element).inserted {
+                ordered.append(element)
+            }
+        }
+        return ordered
+    }
+
+    /// ログフィルター（リスト・タイムライン）で選択可能な生産地一覧
+    private var selectableLogRegions: [String] {
+        var seen = Set<String>()
+        var ordered: [String] = []
+
+        let loggedRegions = allLogs
+            .compactMap { log -> (BeverageCategory?, String)? in
+                guard let item = log.item else { return nil }
+                let trimmed = item.region.trimmingCharacters(in: .whitespacesAndNewlines)
+                return trimmed.isEmpty ? nil : (item.category, trimmed)
+            }
+            .filter { category, _ in
+                guard let filterCat = viewModel.selectedCategoryFilter else { return true }
+                return category == filterCat
+            }
+            .map(\.1)
+
+        for r in loggedRegions where seen.insert(r).inserted {
+            ordered.append(r)
+        }
+
+        let categories: [BeverageCategory] = if let filterCat = viewModel.selectedCategoryFilter {
+            [filterCat]
+        } else {
+            BeverageCategory.allCases
+        }
+
+        for cat in categories {
+            for r in collectionViewModel.availableRegions(for: cat, isPro: isPro) where seen.insert(r).inserted {
+                ordered.append(r)
+            }
+        }
+
+        return ordered
     }
 
     public var body: some View {
@@ -96,7 +171,11 @@ public struct LogFilterSheet: View {
                 get: { viewModel.collectionCategoryFilter },
                 set: { newValue in
                     viewModel.collectionCategoryFilter = newValue
+                    viewModel.collectionSelectedBadgeGroups.removeAll()
+                    viewModel.collectionSelectedRegions.removeAll()
+                    viewModel.collectionSelectedTargetElements.removeAll()
                     viewModel.collectionRegionFilter = ""
+                    viewModel.collectionTargetRegions = []
                     viewModel.collectionTargetElementFilter = ""
                 }
             )) {
@@ -107,34 +186,114 @@ public struct LogFilterSheet: View {
             }
         }
 
-        Section("産地") {
-            Picker("産地", selection: Binding(
-                get: { viewModel.collectionRegionFilter },
-                set: { newRegion in
-                    viewModel.collectionRegionFilter = newRegion
-                    let validElements = collectionViewModel.availableTargetElements(
-                        for: effectiveCollectionCategory,
-                        isPro: isPro,
-                        region: newRegion
-                    )
-                    if !viewModel.collectionTargetElementFilter.isEmpty,
-                       !validElements.contains(viewModel.collectionTargetElementFilter) {
-                        viewModel.collectionTargetElementFilter = ""
+        Section {
+            ForEach(availableBadgeGroups) { group in
+                let isSelected = viewModel.collectionSelectedBadgeGroups.contains(group.name)
+                Button {
+                    toggleBadgeGroup(group.name)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(group.name)
+                                .foregroundStyle(.primary)
+                            Text(group.regions.joined(separator: "・"))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        if isSelected {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(Color.accentColor)
+                        } else {
+                            Image(systemName: "circle")
+                                .foregroundStyle(Color(.systemGray3))
+                        }
                     }
                 }
-            )) {
-                Text("すべて").tag("")
-                ForEach(availableCollectionRegions, id: \.self) { region in
-                    Text(region).tag(region)
+                .buttonStyle(.plain)
+            }
+        } header: {
+            HStack {
+                Text("バッジ区分・産地グループ（複数選択可）")
+                Spacer()
+                if !viewModel.collectionSelectedBadgeGroups.isEmpty {
+                    Button("解除") {
+                        viewModel.collectionSelectedBadgeGroups.removeAll()
+                        viewModel.collectionTargetRegions = []
+                    }
+                    .font(.caption)
                 }
             }
         }
 
-        Section("品種・米・スタイル") {
-            Picker("品種・米・スタイル", selection: $viewModel.collectionTargetElementFilter) {
-                Text("すべて").tag("")
-                ForEach(availableCollectionTargetElements, id: \.self) { element in
-                    Text(element).tag(element)
+        Section {
+            ForEach(availableCollectionRegions, id: \.self) { region in
+                let isSelected = isCollectionRegionSelected(region)
+                Button {
+                    toggleCollectionRegion(region)
+                } label: {
+                    HStack {
+                        Text(region)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        if isSelected {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(Color.accentColor)
+                        } else {
+                            Image(systemName: "circle")
+                                .foregroundStyle(Color(.systemGray3))
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        } header: {
+            HStack {
+                Text("産地（複数選択可）")
+                Spacer()
+                if !viewModel.collectionSelectedRegions.isEmpty || !viewModel.collectionRegionFilter.isEmpty {
+                    Button("解除") {
+                        viewModel.collectionSelectedRegions.removeAll()
+                        viewModel.collectionRegionFilter = ""
+                        viewModel.collectionTargetRegions = []
+                    }
+                    .font(.caption)
+                }
+            }
+        }
+
+        Section {
+            ForEach(availableCollectionTargetElements, id: \.self) { element in
+                let isSelected = isCollectionElementSelected(element)
+                Button {
+                    toggleCollectionElement(element)
+                } label: {
+                    HStack {
+                        Text(element)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        if isSelected {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(Color.accentColor)
+                        } else {
+                            Image(systemName: "circle")
+                                .foregroundStyle(Color(.systemGray3))
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        } header: {
+            HStack {
+                Text("品種・米・スタイル（複数選択可）")
+                Spacer()
+                if !viewModel.collectionSelectedTargetElements.isEmpty || !viewModel.collectionTargetElementFilter.isEmpty {
+                    Button("解除") {
+                        viewModel.collectionSelectedTargetElements.removeAll()
+                        viewModel.collectionTargetElementFilter = ""
+                    }
+                    .font(.caption)
                 }
             }
         }
@@ -156,8 +315,53 @@ public struct LogFilterSheet: View {
 
         Section("基本情報") {
             TextField("生産者 / 蔵元 / ブルワリー", text: $viewModel.producerFilter)
-            TextField("生産地 (例: ボルドー, 新潟)", text: $viewModel.regionFilter)
             TextField("ヴィンテージ / 製造年月 (例: 2020)", text: $viewModel.vintageFilter)
+        }
+
+        Section {
+            if selectableLogRegions.isEmpty {
+                Text("選択可能な生産地がありません")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(selectableLogRegions, id: \.self) { region in
+                    let isSelected = viewModel.selectedRegions.contains(region)
+                    Button {
+                        if isSelected {
+                            viewModel.selectedRegions.remove(region)
+                        } else {
+                            viewModel.selectedRegions.insert(region)
+                        }
+                        viewModel.regionFilter = ""
+                    } label: {
+                        HStack {
+                            Text(region)
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            if isSelected {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(Color.accentColor)
+                            } else {
+                                Image(systemName: "circle")
+                                    .foregroundStyle(Color(.systemGray3))
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        } header: {
+            HStack {
+                Text("生産地（複数選択可）")
+                Spacer()
+                if !viewModel.selectedRegions.isEmpty || !viewModel.regionFilter.isEmpty {
+                    Button("解除") {
+                        viewModel.selectedRegions.removeAll()
+                        viewModel.regionFilter = ""
+                    }
+                    .font(.caption)
+                }
+            }
         }
 
         Section("スペック") {
@@ -276,6 +480,50 @@ public struct LogFilterSheet: View {
                 }
             }
             .pickerStyle(.menu)
+        }
+    }
+
+    // MARK: - Selection Helpers
+
+    private func toggleBadgeGroup(_ groupName: String) {
+        if viewModel.collectionSelectedBadgeGroups.contains(groupName) {
+            viewModel.collectionSelectedBadgeGroups.remove(groupName)
+        } else {
+            viewModel.collectionSelectedBadgeGroups.insert(groupName)
+        }
+        viewModel.collectionTargetRegions = []
+    }
+
+    private func isCollectionRegionSelected(_ region: String) -> Bool {
+        viewModel.collectionSelectedRegions.contains(region) || viewModel.collectionRegionFilter == region
+    }
+
+    private func toggleCollectionRegion(_ region: String) {
+        if !viewModel.collectionRegionFilter.isEmpty {
+            viewModel.collectionSelectedRegions.insert(viewModel.collectionRegionFilter)
+            viewModel.collectionRegionFilter = ""
+        }
+        if viewModel.collectionSelectedRegions.contains(region) {
+            viewModel.collectionSelectedRegions.remove(region)
+        } else {
+            viewModel.collectionSelectedRegions.insert(region)
+        }
+        viewModel.collectionTargetRegions = []
+    }
+
+    private func isCollectionElementSelected(_ element: String) -> Bool {
+        viewModel.collectionSelectedTargetElements.contains(element) || viewModel.collectionTargetElementFilter == element
+    }
+
+    private func toggleCollectionElement(_ element: String) {
+        if !viewModel.collectionTargetElementFilter.isEmpty {
+            viewModel.collectionSelectedTargetElements.insert(viewModel.collectionTargetElementFilter)
+            viewModel.collectionTargetElementFilter = ""
+        }
+        if viewModel.collectionSelectedTargetElements.contains(element) {
+            viewModel.collectionSelectedTargetElements.remove(element)
+        } else {
+            viewModel.collectionSelectedTargetElements.insert(element)
         }
     }
 

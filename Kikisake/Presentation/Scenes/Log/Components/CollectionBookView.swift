@@ -98,24 +98,62 @@ public struct CollectionBookView: View {
 
     // MARK: - Filtering Helpers
 
-    private func matchesElementFilter(_ definition: CollectionItemDefinition) -> Bool {
-        let selected = logViewModel.collectionTargetElementFilter.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !selected.isEmpty else { return true }
-        return definition.targetElement == selected
+    private func allowedRegionsFromBadgeGroups(for category: BeverageCategory) -> Set<String>? {
+        guard !logViewModel.collectionSelectedBadgeGroups.isEmpty else {
+            return nil
+        }
+        let groups = RegionAchievementEvaluator.groups(for: category)
+        let matched = groups
+            .filter { logViewModel.collectionSelectedBadgeGroups.contains($0.name) }
+            .flatMap(\.regions)
+        return Set(matched)
     }
 
-    private func matchesRegionFilter(_ region: String) -> Bool {
-        if !logViewModel.collectionTargetRegions.isEmpty {
-            return logViewModel.collectionTargetRegions.contains(region)
+    private func matchesElementFilter(_ definition: CollectionItemDefinition) -> Bool {
+        let hasMultiElements = !logViewModel.collectionSelectedTargetElements.isEmpty
+        let trimmedSingleElement = logViewModel.collectionTargetElementFilter.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasSingleElement = !trimmedSingleElement.isEmpty
+
+        if !hasMultiElements && !hasSingleElement {
+            return true
         }
-        let selected = logViewModel.collectionRegionFilter.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !selected.isEmpty else { return true }
-        return region == selected
+
+        let matchesMulti = hasMultiElements && logViewModel.collectionSelectedTargetElements.contains(definition.targetElement)
+        let matchesSingle = hasSingleElement && definition.targetElement == trimmedSingleElement
+        return matchesMulti || matchesSingle
+    }
+
+    private func matchesRegionFilter(_ region: String, badgeAllowedRegions: Set<String>?) -> Bool {
+        var activeSets: [Set<String>] = []
+
+        if let badgeAllowedRegions {
+            activeSets.append(badgeAllowedRegions)
+        }
+
+        if !logViewModel.collectionSelectedRegions.isEmpty {
+            activeSets.append(logViewModel.collectionSelectedRegions)
+        } else if !logViewModel.collectionTargetRegions.isEmpty {
+            activeSets.append(Set(logViewModel.collectionTargetRegions))
+        } else {
+            let trimmedSingle = logViewModel.collectionRegionFilter.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmedSingle.isEmpty {
+                activeSets.append([trimmedSingle])
+            }
+        }
+
+        guard !activeSets.isEmpty else { return true }
+
+        // 複数条件がある場合は各条件を満たす産地（OR結合：例「日本」バッジと「フランス」バッジを両方選択）
+        return activeSets.allSatisfy { allowed in
+            allowed.contains(region)
+        }
     }
 
     private func filteredGroupedCompletions(for category: BeverageCategory, isPro: Bool) -> [CollectionRegionGroup] {
-        viewModel.groupedCompletions(for: category, logs: allLogs, isPro: isPro).compactMap { group in
-            guard matchesRegionFilter(group.region) else { return nil }
+        let badgeAllowedRegions = allowedRegionsFromBadgeGroups(for: category)
+
+        return viewModel.groupedCompletions(for: category, logs: allLogs, isPro: isPro).compactMap { group in
+            guard matchesRegionFilter(group.region, badgeAllowedRegions: badgeAllowedRegions) else { return nil }
             let filteredItems = group.items.filter { matchesElementFilter($0.definition) }
             guard !filteredItems.isEmpty else { return nil }
             return CollectionRegionGroup(region: group.region, items: filteredItems)
