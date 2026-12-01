@@ -179,11 +179,12 @@ public struct CollectionRankBadge: Identifiable, Hashable {
     }
 }
 
-/// 産地ごとのコンプリート達成度に応じて解除されるアチーブメントバッジ
+/// 産地グループごとのコンプリート達成度に応じて解除されるアチーブメントバッジ
 public struct RegionAchievementBadge: Identifiable, Hashable {
-    public var id: String { "\(category.rawValue)_\(region)" }
+    public var id: String { "\(category.rawValue)_\(groupName)" }
     public let category: BeverageCategory
-    public let region: String
+    public let groupName: String
+    public let regions: [String]
     public let unlockedCount: Int
     public let totalCount: Int
 
@@ -213,31 +214,97 @@ public struct RegionAchievementBadge: Identifiable, Hashable {
     public var badgeTitle: String {
         switch achievedTier {
         case .platinum:
-            return String(format: String(localized: "%@ 完全制覇マスター"), region)
+            return String(format: String(localized: "%@ 完全制覇マスター"), groupName)
         case .gold:
-            return String(format: String(localized: "%@ 熟練ハンター"), region)
+            return String(format: String(localized: "%@ 熟練ハンター"), groupName)
         case .silver:
-            return String(format: String(localized: "%@ エクスプローラー"), region)
+            return String(format: String(localized: "%@ エクスプローラー"), groupName)
         case .bronze:
-            return String(format: String(localized: "%@ ファースト・ステップ"), region)
+            return String(format: String(localized: "%@ ファースト・ステップ"), groupName)
         case nil:
-            return String(format: String(localized: "%@ バッジ"), region)
+            return String(format: String(localized: "%@ バッジ"), groupName)
         }
     }
 }
 
 public enum RegionAchievementEvaluator {
+    private struct BadgeGroupDefinition {
+        let name: String
+        let regions: [String]
+    }
+
+    private static let wineGroups: [BadgeGroupDefinition] = [
+        .init(name: String(localized: "旧世界"), regions: [
+            "フランス", "イタリア", "スペイン", "ポルトガル",
+            "ドイツ", "オーストリア", "スイス", "ハンガリー",
+            "日本", "ギリシャ", "ジョージア", "レバノン", "イギリス"
+        ]),
+        .init(name: String(localized: "新世界"), regions: [
+            "アメリカ", "カナダ", "チリ", "アルゼンチン",
+            "オーストラリア", "ニュージーランド", "南アフリカ", "ウルグアイ"
+        ]),
+        .init(name: String(localized: "フランス"), regions: ["フランス"]),
+        .init(name: String(localized: "イタリア"), regions: ["イタリア"]),
+        .init(name: String(localized: "北米"), regions: ["アメリカ", "カナダ"]),
+        .init(name: String(localized: "南米"), regions: ["チリ", "アルゼンチン", "ウルグアイ"]),
+        .init(name: String(localized: "オセアニア"), regions: ["オーストラリア", "ニュージーランド"]),
+        .init(name: String(localized: "欧州（その他）"), regions: [
+            "スペイン", "ポルトガル", "ドイツ", "オーストリア",
+            "スイス", "ハンガリー", "ギリシャ", "ジョージア", "レバノン", "イギリス"
+        ]),
+        .init(name: String(localized: "日本"), regions: ["日本"]),
+        .init(name: String(localized: "アフリカ"), regions: ["南アフリカ"])
+    ]
+
+    private static let sakeGroups: [BadgeGroupDefinition] = [
+        .init(name: String(localized: "東日本"), regions: [
+            "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
+            "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
+            "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県",
+            "岐阜県", "静岡県", "愛知県", "三重県"
+        ]),
+        .init(name: String(localized: "西日本"), regions: [
+            "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県",
+            "鳥取県", "島根県", "岡山県", "広島県", "山口県",
+            "徳島県", "香川県", "愛媛県", "高知県",
+            "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"
+        ]),
+        .init(name: String(localized: "北海道・東北"), regions: ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]),
+        .init(name: String(localized: "関東地方"), regions: ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"]),
+        .init(name: String(localized: "北陸・甲信越"), regions: ["新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県"]),
+        .init(name: String(localized: "東海"), regions: ["岐阜県", "静岡県", "愛知県", "三重県"]),
+        .init(name: String(localized: "近畿"), regions: ["滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"]),
+        .init(name: String(localized: "中国・四国"), regions: ["鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県"]),
+        .init(name: String(localized: "九州・沖縄"), regions: ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"])
+    ]
+
+    private static let beerGroups: [BadgeGroupDefinition] = [
+        .init(name: String(localized: "ヨーロッパ"), regions: ["ドイツ", "チェコ", "ベルギー", "イギリス", "アイルランド", "デンマーク", "エストニア"]),
+        .init(name: String(localized: "北米"), regions: ["アメリカ"]),
+        .init(name: String(localized: "日本"), regions: ["日本"])
+    ]
+
     public static func badges(
         for category: BeverageCategory,
         groupedCompletions: [CollectionRegionGroup]
     ) -> [RegionAchievementBadge] {
-        groupedCompletions.map { group in
-            let unlocked = group.items.filter(\.isUnlocked).count
+        let itemsByRegion = Dictionary(uniqueKeysWithValues: groupedCompletions.map { ($0.region, $0.items) })
+        let definitions: [BadgeGroupDefinition] = switch category {
+        case .wine: wineGroups
+        case .sake: sakeGroups
+        case .beer: beerGroups
+        }
+
+        return definitions.compactMap { def in
+            let entries = def.regions.flatMap { itemsByRegion[$0] ?? [] }
+            guard !entries.isEmpty else { return nil }
+            let unlocked = entries.filter(\.isUnlocked).count
             return RegionAchievementBadge(
                 category: category,
-                region: group.region,
+                groupName: def.name,
+                regions: def.regions,
                 unlockedCount: unlocked,
-                totalCount: group.items.count
+                totalCount: entries.count
             )
         }
     }

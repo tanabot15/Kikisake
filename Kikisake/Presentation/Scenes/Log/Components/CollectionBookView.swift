@@ -105,6 +105,9 @@ public struct CollectionBookView: View {
     }
 
     private func matchesRegionFilter(_ region: String) -> Bool {
+        if !logViewModel.collectionTargetRegions.isEmpty {
+            return logViewModel.collectionTargetRegions.contains(region)
+        }
         let selected = logViewModel.collectionRegionFilter.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !selected.isEmpty else { return true }
         return region == selected

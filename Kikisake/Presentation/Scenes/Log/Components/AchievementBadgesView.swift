@@ -195,7 +195,7 @@ public struct AchievementBadgesView: View {
 
                                 Spacer()
 
-                                Text("\(min(unlockedCount, badge.requiredCount))/\(badge.requiredCount)")
+                                Text("\(badge.requiredCount)")
                                     .font(.caption)
                                     .fontWeight(.semibold)
                                     .foregroundStyle(.secondary)
@@ -268,7 +268,7 @@ public struct AchievementBadgesView: View {
                             }
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(badge.region)
+                                Text(badge.groupName)
                                     .font(.subheadline)
                                     .fontWeight(.bold)
                                     .foregroundStyle(badge.isUnlocked ? .primary : .secondary)
@@ -328,7 +328,7 @@ public struct AchievementBadgesView: View {
                         .font(.title3)
                         .fontWeight(.bold)
 
-                    Text(String(format: String(localized: "%@ • %d / %d 種達成 (%.0f%%)"), badge.region, badge.unlockedCount, badge.totalCount, badge.completionRate * 100))
+                    Text(String(format: String(localized: "%@ • %d / %d 種達成 (%.0f%%)"), badge.groupName, badge.unlockedCount, badge.totalCount, badge.completionRate * 100))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -366,13 +366,14 @@ public struct AchievementBadgesView: View {
 
                     Button {
                         logViewModel.collectionCategoryFilter = badge.category
-                        logViewModel.collectionRegionFilter = badge.region
+                        logViewModel.collectionTargetRegions = badge.regions
+                        logViewModel.collectionRegionFilter = badge.regions.count == 1 ? badge.regions[0] : ""
                         logViewModel.collectionTargetElementFilter = ""
                         collectionViewModel.selectedCategory = badge.category
                         logViewModel.selectedSection = .collectionBook
                         selectedRegionBadge = nil
                     } label: {
-                        Text(String(format: String(localized: "%@の図鑑項目を見る"), badge.region))
+                        Text(String(format: String(localized: "%@の図鑑項目を見る"), badge.groupName))
                             .fontWeight(.semibold)
                             .frame(maxWidth: .infinity)
                             .padding()
@@ -386,7 +387,7 @@ public struct AchievementBadgesView: View {
                 Spacer()
             }
             .padding(.top, 24)
-            .navigationTitle(badge.region)
+            .navigationTitle(badge.groupName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

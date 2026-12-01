@@ -139,7 +139,7 @@ public struct RankShareSheetView: View {
             Text(
                 String(
                     format: String(localized: "%@の図鑑項目を1種以上記録すると、最初のブロンズバッジが解除され、SNSでシェアできるようになります！"),
-                    badge.region
+                    badge.groupName
                 )
             )
             .font(.subheadline)
@@ -212,7 +212,7 @@ public struct RankShareSheetView: View {
         ]
 
         return VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "\(badge.region)の達成ステージ"))
+            Text(String(localized: "\(badge.groupName)の達成ステージ"))
                 .font(.headline)
                 .fontWeight(.bold)
                 .padding(.horizontal, 4)

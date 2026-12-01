@@ -29,7 +29,7 @@ public enum ShareAchievementContent {
             return "\(badge.category.displayName) • \(badge.tier.tierName)ランク達成"
         case .region(let badge):
             let tierName = badge.achievedTier?.tierName ?? String(localized: "達成")
-            return "\(badge.category.displayName) • \(badge.region) \(tierName)"
+            return "\(badge.category.displayName) • \(badge.groupName) \(tierName)"
         }
     }
 
@@ -47,7 +47,7 @@ public enum ShareAchievementContent {
         case .region(let badge):
             return String(
                 format: String(localized: "%@の図鑑を %d/%d 種類（%.0f%%）達成"),
-                badge.region,
+                badge.groupName,
                 badge.unlockedCount,
                 badge.totalCount,
                 badge.completionRate * 100

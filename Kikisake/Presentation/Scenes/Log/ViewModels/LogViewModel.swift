@@ -52,6 +52,7 @@ public final class LogViewModel {
     // Collection book filters
     public var collectionCategoryFilter: BeverageCategory? = nil
     public var collectionRegionFilter: String = ""
+    public var collectionTargetRegions: [String] = []
     public var collectionTargetElementFilter: String = ""
 
     // Log filters
@@ -107,12 +108,14 @@ public final class LogViewModel {
     public var hasActiveCollectionFilters: Bool {
         collectionCategoryFilter != nil ||
         !collectionRegionFilter.isEmpty ||
+        !collectionTargetRegions.isEmpty ||
         !collectionTargetElementFilter.isEmpty
     }
 
     public func resetCollectionFilters() {
         collectionCategoryFilter = nil
         collectionRegionFilter = ""
+        collectionTargetRegions = []
         collectionTargetElementFilter = ""
     }
 
