@@ -77,7 +77,9 @@ public final class LogViewModel {
     public var filterWillingToRepeat: Bool? = nil
     public var filterAgingPotential: Bool? = nil
     public var wineTypeFilter: String = "すべて"
+    public var wineGrapeVarietyFilter: String = ""
     public var sakeSpecificNameFilter: String = "すべて"
+    public var sakeRiceVarietyFilter: String = ""
     public var beerStyleFilter: String = ""
 
     public init() {}
@@ -172,7 +174,9 @@ public final class LogViewModel {
         filterWillingToRepeat == true ||
         filterAgingPotential == true ||
         wineTypeFilter != "すべて" ||
+        !wineGrapeVarietyFilter.isEmpty ||
         sakeSpecificNameFilter != "すべて" ||
+        !sakeRiceVarietyFilter.isEmpty ||
         !beerStyleFilter.isEmpty ||
         sortOrder != .dateDescending
     }
@@ -194,7 +198,9 @@ public final class LogViewModel {
         filterWillingToRepeat = nil
         filterAgingPotential = nil
         wineTypeFilter = "すべて"
+        wineGrapeVarietyFilter = ""
         sakeSpecificNameFilter = "すべて"
+        sakeRiceVarietyFilter = ""
         beerStyleFilter = ""
         sortOrder = .dateDescending
     }
@@ -292,30 +298,58 @@ public final class LogViewModel {
 
     private func matchesSpecificMetadata(item: BeverageItem) -> Bool {
         guard let json = item.specificMetadataJSON, let data = json.data(using: .utf8) else {
-            return wineTypeFilter == "すべて" && sakeSpecificNameFilter == "すべて" && beerStyleFilter.isEmpty
+            return wineTypeFilter == "すべて" &&
+                   wineGrapeVarietyFilter.isEmpty &&
+                   sakeSpecificNameFilter == "すべて" &&
+                   sakeRiceVarietyFilter.isEmpty &&
+                   beerStyleFilter.isEmpty
         }
 
         switch item.category {
         case .wine:
-            guard wineTypeFilter != "すべて",
-                  let meta = try? JSONDecoder().decode(WineSpecificMetadata.self, from: data) else {
-                return true
+            if wineTypeFilter != "すべて" {
+                guard let meta = try? JSONDecoder().decode(WineSpecificMetadata.self, from: data),
+                      meta.wineType == wineTypeFilter else {
+                    return false
+                }
             }
-            return meta.wineType == wineTypeFilter
+            if !wineGrapeVarietyFilter.isEmpty {
+                guard let meta = try? JSONDecoder().decode(WineSpecificMetadata.self, from: data) else {
+                    return false
+                }
+                let matchesMain = meta.grapeVarieties.localizedCaseInsensitiveContains(wineGrapeVarietyFilter)
+                let matchesBlend = meta.blendComponents.contains {
+                    $0.variety.localizedCaseInsensitiveContains(wineGrapeVarietyFilter)
+                }
+                if !matchesMain && !matchesBlend {
+                    return false
+                }
+            }
+            return true
 
         case .sake:
-            guard sakeSpecificNameFilter != "すべて",
-                  let meta = try? JSONDecoder().decode(SakeSpecificMetadata.self, from: data) else {
-                return true
+            if sakeSpecificNameFilter != "すべて" {
+                guard let meta = try? JSONDecoder().decode(SakeSpecificMetadata.self, from: data),
+                      meta.specificName == sakeSpecificNameFilter else {
+                    return false
+                }
             }
-            return meta.specificName == sakeSpecificNameFilter
+            if !sakeRiceVarietyFilter.isEmpty {
+                guard let meta = try? JSONDecoder().decode(SakeSpecificMetadata.self, from: data),
+                      meta.riceVariety.localizedCaseInsensitiveContains(sakeRiceVarietyFilter) else {
+                    return false
+                }
+            }
+            return true
 
         case .beer:
-            guard !beerStyleFilter.isEmpty,
-                  let meta = try? JSONDecoder().decode(BeerSpecificMetadata.self, from: data) else {
-                return true
+            if !beerStyleFilter.isEmpty {
+                guard let meta = try? JSONDecoder().decode(BeerSpecificMetadata.self, from: data),
+                      meta.beerStyle.localizedCaseInsensitiveContains(beerStyleFilter) else {
+                    return false
+                }
             }
-            return meta.beerStyle.localizedCaseInsensitiveContains(beerStyleFilter)
+            return true
         }
     }
 

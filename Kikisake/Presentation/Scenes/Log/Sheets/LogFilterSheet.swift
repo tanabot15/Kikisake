@@ -38,6 +38,21 @@ public struct LogFilterSheet: View {
         return categories.flatMap(\.tags).map(\.name)
     }
 
+    private var wineGrapeVarietyOptions: [String] {
+        let otherLabel = String(localized: "その他")
+        return BeveragePresetOptions.grapeVarieties.filter { $0 != otherLabel }
+    }
+
+    private var sakeRiceVarietyOptions: [String] {
+        let otherLabel = String(localized: "その他")
+        return BeveragePresetOptions.riceVarieties.filter { $0 != otherLabel }
+    }
+
+    private var beerStyleOptions: [String] {
+        let otherLabel = String(localized: "その他")
+        return BeveragePresetOptions.beerStyles.filter { $0 != otherLabel }
+    }
+
     private var effectiveCollectionCategory: BeverageCategory {
         viewModel.collectionCategoryFilter ?? currentCollectionCategory
     }
@@ -319,6 +334,9 @@ public struct LogFilterSheet: View {
                     viewModel.selectedRegionGroup = nil
                     viewModel.selectedRegions.removeAll()
                     viewModel.regionFilter = ""
+                    viewModel.wineGrapeVarietyFilter = ""
+                    viewModel.sakeRiceVarietyFilter = ""
+                    viewModel.beerStyleFilter = ""
                 }
             )) {
                 Text("すべて").tag(BeverageCategory?.none)
@@ -332,6 +350,66 @@ public struct LogFilterSheet: View {
         Section("基本情報") {
             TextField("生産者 / 蔵元 / ブルワリー", text: $viewModel.producerFilter)
             TextField("ヴィンテージ / 製造年月 (例: 2020)", text: $viewModel.vintageFilter)
+        }
+
+        Section("固有詳細条件") {
+            switch viewModel.selectedCategoryFilter {
+            case .none:
+                Picker("ワインタイプ", selection: $viewModel.wineTypeFilter) {
+                    ForEach(["すべて", "赤", "白", "ロゼ", "オレンジ", "スパークリング"], id: \.self) {
+                        Text($0).tag($0)
+                    }
+                }
+
+                Picker("日本酒 特定名称", selection: $viewModel.sakeSpecificNameFilter) {
+                    ForEach(["すべて", "純米大吟醸", "純米吟醸", "大吟醸", "特別純米", "純米", "本醸造"], id: \.self) {
+                        Text($0 == "純米" ? "純米酒" : $0).tag($0)
+                    }
+                }
+
+                presetFilterMenuRow(
+                    title: "ビアスタイル",
+                    selection: $viewModel.beerStyleFilter,
+                    options: beerStyleOptions
+                )
+
+                Text("ブドウ品種・使用米のプリセット絞り込みは、上の「酒種」を選択すると利用できます。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+            case .wine:
+                Picker("ワインタイプ", selection: $viewModel.wineTypeFilter) {
+                    ForEach(["すべて", "赤", "白", "ロゼ", "オレンジ", "スパークリング"], id: \.self) {
+                        Text($0).tag($0)
+                    }
+                }
+
+                presetFilterMenuRow(
+                    title: "ブドウ品種",
+                    selection: $viewModel.wineGrapeVarietyFilter,
+                    options: wineGrapeVarietyOptions
+                )
+
+            case .sake:
+                Picker("日本酒 特定名称", selection: $viewModel.sakeSpecificNameFilter) {
+                    ForEach(["すべて", "純米大吟醸", "純米吟醸", "大吟醸", "特別純米", "純米", "本醸造"], id: \.self) {
+                        Text($0 == "純米" ? "純米酒" : $0).tag($0)
+                    }
+                }
+
+                presetFilterMenuRow(
+                    title: "使用米",
+                    selection: $viewModel.sakeRiceVarietyFilter,
+                    options: sakeRiceVarietyOptions
+                )
+
+            case .beer:
+                presetFilterMenuRow(
+                    title: "ビアスタイル",
+                    selection: $viewModel.beerStyleFilter,
+                    options: beerStyleOptions
+                )
+            }
         }
 
         Section("生産地") {
@@ -509,28 +587,6 @@ public struct LogFilterSheet: View {
             Toggle("熟成ポテンシャルあり", isOn: boolFlagBinding(\.filterAgingPotential))
         }
 
-        Section("固有詳細条件") {
-            if viewModel.selectedCategoryFilter == nil || viewModel.selectedCategoryFilter == .wine {
-                Picker("ワインタイプ", selection: $viewModel.wineTypeFilter) {
-                    ForEach(["すべて", "赤", "白", "ロゼ", "オレンジ", "スパークリング"], id: \.self) {
-                        Text($0).tag($0)
-                    }
-                }
-            }
-
-            if viewModel.selectedCategoryFilter == nil || viewModel.selectedCategoryFilter == .sake {
-                Picker("日本酒 特定名称", selection: $viewModel.sakeSpecificNameFilter) {
-                    ForEach(["すべて", "純米大吟醸", "純米吟醸", "大吟醸", "特別純米", "純米", "本醸造"], id: \.self) {
-                        Text($0 == "純米" ? "純米酒" : $0).tag($0)
-                    }
-                }
-            }
-
-            if viewModel.selectedCategoryFilter == nil || viewModel.selectedCategoryFilter == .beer {
-                TextField("ビアスタイル (例: IPA, Stout)", text: $viewModel.beerStyleFilter)
-            }
-        }
-
         Section("並び替え (ソート)") {
             Picker("表示順序", selection: $viewModel.sortOrder) {
                 ForEach(LogSortOrder.allCases, id: \.self) { order in
@@ -542,6 +598,52 @@ public struct LogFilterSheet: View {
     }
 
     // MARK: - Selection Helpers
+
+    private func presetFilterMenuRow(
+        title: String,
+        selection: Binding<String>,
+        options: [String]
+    ) -> some View {
+        HStack(spacing: 8) {
+            Text(title)
+            Spacer()
+            Menu {
+                Button("指定なし") {
+                    selection.wrappedValue = ""
+                }
+                ForEach(options, id: \.self) { option in
+                    Button {
+                        selection.wrappedValue = option
+                    } label: {
+                        if selection.wrappedValue == option {
+                            Label(option, systemImage: "checkmark")
+                        } else {
+                            Text(option)
+                        }
+                    }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(selection.wrappedValue.isEmpty ? "指定なし" : selection.wrappedValue)
+                        .foregroundStyle(selection.wrappedValue.isEmpty ? .secondary : .primary)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            if !selection.wrappedValue.isEmpty {
+                Button {
+                    selection.wrappedValue = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
 
     private func selectLogRegionGroup(_ group: RegionBadgeGroup) {
         viewModel.selectedRegionGroup = group

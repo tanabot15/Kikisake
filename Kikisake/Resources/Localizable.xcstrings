@@ -7206,6 +7206,7 @@
       }
     },
     "ビアスタイル (例: IPA, Stout)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7604,6 +7605,9 @@
           }
         }
       }
+    },
+    "ブドウ品種・使用米のプリセット絞り込みは、上の「酒種」を選択すると利用できます。" : {
+
     },
     "ブドウ品種と割合の予想" : {
       "localizations" : {
