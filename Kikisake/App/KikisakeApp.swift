@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import StoreKit
 import GoogleMobileAds
 import AppTrackingTransparency
 import os
@@ -15,6 +16,8 @@ import os
 struct KikisakeApp: App {
     private let modelContainerManager = ModelContainerManager.shared
     @Bindable private var appState = AppState.shared
+
+    private let proProductId = "com.suzuki.kenichiro.Kikisake.pro"
 
     private var isOnboardingPresented: Binding<Bool> {
         Binding(
@@ -38,13 +41,46 @@ struct KikisakeApp: App {
                         .interactiveDismissDisabled(true)
                 }
                 .task {
+                    await refreshProEntitlement()
                     await requestTrackingPermission()
+                }
+                .task(priority: .background) {
+                    await listenForTransactionUpdates()
                 }
         }
     }
 
+    @MainActor
+    private func refreshProEntitlement() async {
+        var hasActivePro = false
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let transaction) = result,
+               transaction.productID == proProductId,
+               transaction.revocationDate == nil {
+                hasActivePro = true
+                break
+            }
+        }
+        appState.isProVersion = hasActivePro
+    }
+
+    private func listenForTransactionUpdates() async {
+        for await result in Transaction.updates {
+            guard case .verified(let transaction) = result else {
+                continue
+            }
+
+            if transaction.productID == proProductId {
+                await MainActor.run {
+                    appState.isProVersion = (transaction.revocationDate == nil)
+                }
+            }
+
+            await transaction.finish()
+        }
+    }
+
     private func requestTrackingPermission() async {
-        // Delay ATT prompt slightly so initial view and onboarding settle first.
         try? await Task.sleep(for: .seconds(1))
         let status = await ATTrackingManager.requestTrackingAuthorization()
         switch status {

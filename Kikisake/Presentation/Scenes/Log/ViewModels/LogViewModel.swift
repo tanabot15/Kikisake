@@ -64,6 +64,7 @@ public final class LogViewModel {
     public var selectedCategoryFilter: BeverageCategory? = nil
     public var selectedRatingFilter: Double? = nil
     public var producerFilter: String = ""
+    public var selectedRegionGroup: RegionBadgeGroup? = nil
     public var selectedRegions: Set<String> = []
     public var regionFilter: String = ""
     public var vintageFilter: String = ""
@@ -158,6 +159,7 @@ public final class LogViewModel {
         selectedCategoryFilter != nil ||
         selectedRatingFilter != nil ||
         !producerFilter.isEmpty ||
+        selectedRegionGroup != nil ||
         !selectedRegions.isEmpty ||
         !regionFilter.isEmpty ||
         !vintageFilter.isEmpty ||
@@ -179,6 +181,7 @@ public final class LogViewModel {
         selectedCategoryFilter = nil
         selectedRatingFilter = nil
         producerFilter = ""
+        selectedRegionGroup = nil
         selectedRegions.removeAll()
         regionFilter = ""
         vintageFilter = ""
@@ -232,6 +235,16 @@ public final class LogViewModel {
     }
 
     private func matchesSelectedRegions(itemRegion: String) -> Bool {
+        let trimmedItemRegion = itemRegion.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if let group = selectedRegionGroup {
+            guard !trimmedItemRegion.isEmpty else { return false }
+            return group.regions.contains { region in
+                trimmedItemRegion.localizedCaseInsensitiveContains(region) ||
+                region.localizedCaseInsensitiveContains(trimmedItemRegion)
+            }
+        }
+
         let trimmedSingle = regionFilter.trimmingCharacters(in: .whitespacesAndNewlines)
         let hasMulti = !selectedRegions.isEmpty
         let hasSingle = !trimmedSingle.isEmpty
@@ -241,9 +254,13 @@ public final class LogViewModel {
         }
 
         let matchesMulti = hasMulti && selectedRegions.contains { target in
-            itemRegion.localizedCaseInsensitiveContains(target) || target.localizedCaseInsensitiveContains(itemRegion)
+            trimmedItemRegion.localizedCaseInsensitiveContains(target) ||
+            target.localizedCaseInsensitiveContains(trimmedItemRegion)
         }
-        let matchesSingle = hasSingle && itemRegion.localizedCaseInsensitiveContains(trimmedSingle)
+        let matchesSingle = hasSingle && (
+            trimmedItemRegion.localizedCaseInsensitiveContains(trimmedSingle) ||
+            trimmedSingle.localizedCaseInsensitiveContains(trimmedItemRegion)
+        )
 
         return matchesMulti || matchesSingle
     }

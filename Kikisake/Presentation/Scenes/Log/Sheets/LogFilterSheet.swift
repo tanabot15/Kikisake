@@ -90,40 +90,48 @@ public struct LogFilterSheet: View {
         return ordered
     }
 
-    /// ログフィルター（リスト・タイムライン）で選択可能な生産地一覧
-    private var selectableLogRegions: [String] {
+    /// ログフィルターで選択可能な地域グループ（「旧世界」「東日本」など）
+    private var selectableLogRegionGroups: [RegionBadgeGroup] {
+        if let category = viewModel.selectedCategoryFilter {
+            return RegionAchievementEvaluator.groups(for: category)
+        }
         var seen = Set<String>()
-        var ordered: [String] = []
-
-        let loggedRegions = allLogs
-            .compactMap { log -> (BeverageCategory?, String)? in
-                guard let item = log.item else { return nil }
-                let trimmed = item.region.trimmingCharacters(in: .whitespacesAndNewlines)
-                return trimmed.isEmpty ? nil : (item.category, trimmed)
-            }
-            .filter { category, _ in
-                guard let filterCat = viewModel.selectedCategoryFilter else { return true }
-                return category == filterCat
-            }
-            .map(\.1)
-
-        for r in loggedRegions where seen.insert(r).inserted {
-            ordered.append(r)
-        }
-
-        let categories: [BeverageCategory] = if let filterCat = viewModel.selectedCategoryFilter {
-            [filterCat]
-        } else {
-            BeverageCategory.allCases
-        }
-
-        for cat in categories {
-            for r in collectionViewModel.availableRegions(for: cat, isPro: isPro) where seen.insert(r).inserted {
-                ordered.append(r)
+        var ordered: [RegionBadgeGroup] = []
+        for category in BeverageCategory.allCases {
+            for group in RegionAchievementEvaluator.groups(for: category) where seen.insert(group.name).inserted {
+                ordered.append(group)
             }
         }
-
         return ordered
+    }
+
+    /// ログフィルターで選択可能な2段階生産地リスト
+    private var selectableLogRegionHierarchies: [RegionHierarchy] {
+        if let category = viewModel.selectedCategoryFilter {
+            return RegionPresetOptions.regions(for: category)
+        }
+        var seen = Set<String>()
+        var ordered: [RegionHierarchy] = []
+        for category in BeverageCategory.allCases {
+            for hierarchy in RegionPresetOptions.regions(for: category) where seen.insert(hierarchy.parent).inserted {
+                ordered.append(hierarchy)
+            }
+        }
+        return ordered
+    }
+
+    /// 現在選択中の生産地または地域グループの表示テキスト
+    private var currentLogRegionDisplayText: String {
+        if let group = viewModel.selectedRegionGroup {
+            return "\(group.name)（地域グループ）"
+        }
+        if !viewModel.regionFilter.isEmpty {
+            return viewModel.regionFilter
+        }
+        if let first = viewModel.selectedRegions.first {
+            return first
+        }
+        return ""
     }
 
     public var body: some View {
@@ -304,7 +312,15 @@ public struct LogFilterSheet: View {
     @ViewBuilder
     private var logFilterSections: some View {
         Section("酒種 (カテゴリ)") {
-            Picker("酒種を選択", selection: $viewModel.selectedCategoryFilter) {
+            Picker("酒種を選択", selection: Binding(
+                get: { viewModel.selectedCategoryFilter },
+                set: { newValue in
+                    viewModel.selectedCategoryFilter = newValue
+                    viewModel.selectedRegionGroup = nil
+                    viewModel.selectedRegions.removeAll()
+                    viewModel.regionFilter = ""
+                }
+            )) {
                 Text("すべて").tag(BeverageCategory?.none)
                 ForEach(BeverageCategory.allCases, id: \.self) { category in
                     Text(category.displayName).tag(BeverageCategory?.some(category))
@@ -318,48 +334,90 @@ public struct LogFilterSheet: View {
             TextField("ヴィンテージ / 製造年月 (例: 2020)", text: $viewModel.vintageFilter)
         }
 
-        Section {
-            if selectableLogRegions.isEmpty {
-                Text("選択可能な生産地がありません")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                ForEach(selectableLogRegions, id: \.self) { region in
-                    let isSelected = viewModel.selectedRegions.contains(region)
-                    Button {
-                        if isSelected {
-                            viewModel.selectedRegions.remove(region)
-                        } else {
-                            viewModel.selectedRegions.insert(region)
-                        }
-                        viewModel.regionFilter = ""
-                    } label: {
-                        HStack {
-                            Text(region)
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            if isSelected {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(Color.accentColor)
-                            } else {
-                                Image(systemName: "circle")
-                                    .foregroundStyle(Color(.systemGray3))
+        Section("生産地") {
+            HStack(spacing: 8) {
+                Menu {
+                    Button("指定なし") {
+                        clearLogRegionSelection()
+                    }
+
+                    Section("地域グループでまとめて指定") {
+                        ForEach(selectableLogRegionGroups) { group in
+                            Button {
+                                selectLogRegionGroup(group)
+                            } label: {
+                                if viewModel.selectedRegionGroup?.name == group.name {
+                                    Label(group.name, systemImage: "checkmark")
+                                } else {
+                                    Text(group.name)
+                                }
                             }
                         }
                     }
-                    .buttonStyle(.plain)
-                }
-            }
-        } header: {
-            HStack {
-                Text("生産地（複数選択可）")
-                Spacer()
-                if !viewModel.selectedRegions.isEmpty || !viewModel.regionFilter.isEmpty {
-                    Button("解除") {
-                        viewModel.selectedRegions.removeAll()
-                        viewModel.regionFilter = ""
+
+                    Section("国・都道府県から選択") {
+                        ForEach(selectableLogRegionHierarchies) { hierarchy in
+                            if hierarchy.children.isEmpty {
+                                Button {
+                                    selectSingleLogRegion(hierarchy.parent)
+                                } label: {
+                                    if viewModel.regionFilter == hierarchy.parent {
+                                        Label(hierarchy.parent, systemImage: "checkmark")
+                                    } else {
+                                        Text(hierarchy.parent)
+                                    }
+                                }
+                            } else {
+                                Menu(hierarchy.parent) {
+                                    Button {
+                                        selectSingleLogRegion(hierarchy.parent)
+                                    } label: {
+                                        let labelText = String(format: String(localized: "%@ (全体)"), hierarchy.parent)
+                                        if viewModel.regionFilter == hierarchy.parent {
+                                            Label(labelText, systemImage: "checkmark")
+                                        } else {
+                                            Text(labelText)
+                                        }
+                                    }
+
+                                    Divider()
+
+                                    ForEach(hierarchy.children, id: \.self) { child in
+                                        let fullRegion = "\(hierarchy.parent), \(child)"
+                                        Button {
+                                            selectSingleLogRegion(fullRegion)
+                                        } label: {
+                                            if viewModel.regionFilter == fullRegion {
+                                                Label(child, systemImage: "checkmark")
+                                            } else {
+                                                Text(child)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-                    .font(.caption)
+                } label: {
+                    HStack {
+                        Text(currentLogRegionDisplayText.isEmpty ? "指定なし（タップして選択）" : currentLogRegionDisplayText)
+                            .foregroundStyle(currentLogRegionDisplayText.isEmpty ? .secondary : .primary)
+                            .lineLimit(1)
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                if !currentLogRegionDisplayText.isEmpty {
+                    Button {
+                        clearLogRegionSelection()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -484,6 +542,24 @@ public struct LogFilterSheet: View {
     }
 
     // MARK: - Selection Helpers
+
+    private func selectLogRegionGroup(_ group: RegionBadgeGroup) {
+        viewModel.selectedRegionGroup = group
+        viewModel.selectedRegions.removeAll()
+        viewModel.regionFilter = ""
+    }
+
+    private func selectSingleLogRegion(_ region: String) {
+        viewModel.selectedRegionGroup = nil
+        viewModel.selectedRegions.removeAll()
+        viewModel.regionFilter = region
+    }
+
+    private func clearLogRegionSelection() {
+        viewModel.selectedRegionGroup = nil
+        viewModel.selectedRegions.removeAll()
+        viewModel.regionFilter = ""
+    }
 
     private func toggleBadgeGroup(_ groupName: String) {
         if viewModel.collectionSelectedBadgeGroups.contains(groupName) {

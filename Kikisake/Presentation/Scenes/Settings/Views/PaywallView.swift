@@ -196,30 +196,36 @@ public struct PaywallView: View {
         defer { isPurchasing = false }
 
         do {
-            if let product = storeProduct {
-                let result = try await product.purchase()
-                switch result {
-                case .success(let verification):
-                    switch verification {
-                    case .verified(let transaction):
-                        await transaction.finish()
-                        appState.isProVersion = true
-                        showSuccessAlert = true
-                    case .unverified:
-                        errorMessage = String(localized: "取引の検証に失敗しました。")
-                        showErrorAlert = true
-                    }
-                case .userCancelled:
-                    break
-                case .pending:
-                    errorMessage = String(localized: "承認待ちです。")
+            if storeProduct == nil {
+                let products = try await Product.products(for: [productId])
+                self.storeProduct = products.first
+            }
+
+            guard let product = storeProduct else {
+                errorMessage = String(localized: "商品情報が見つかりませんでした。通信環境を確認して再度お試しください。")
+                showErrorAlert = true
+                return
+            }
+
+            let result = try await product.purchase()
+            switch result {
+            case .success(let verification):
+                switch verification {
+                case .verified(let transaction):
+                    await transaction.finish()
+                    appState.isProVersion = true
+                    showSuccessAlert = true
+                case .unverified:
+                    errorMessage = String(localized: "取引の検証に失敗しました。")
                     showErrorAlert = true
-                @unknown default:
-                    break
                 }
-            } else {
-                appState.isProVersion = true
-                showSuccessAlert = true
+            case .userCancelled:
+                break
+            case .pending:
+                errorMessage = String(localized: "承認待ちです。完了後に自動で反映されます。")
+                showErrorAlert = true
+            @unknown default:
+                break
             }
         } catch {
             errorMessage = error.localizedDescription
@@ -236,14 +242,16 @@ public struct PaywallView: View {
             try await AppStore.sync()
             for await result in Transaction.currentEntitlements {
                 if case .verified(let transaction) = result,
-                   transaction.productID == productId {
+                   transaction.productID == productId,
+                   transaction.revocationDate == nil {
+                    await transaction.finish()
                     appState.isProVersion = true
                     showSuccessAlert = true
                     return
                 }
             }
-            appState.isProVersion = true
-            showSuccessAlert = true
+            errorMessage = String(localized: "復元可能な購入履歴が見つかりませんでした。")
+            showErrorAlert = true
         } catch {
             errorMessage = error.localizedDescription
             showErrorAlert = true
