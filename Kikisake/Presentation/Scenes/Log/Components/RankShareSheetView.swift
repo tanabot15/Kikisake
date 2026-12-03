@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Sheet presenting rank or region badge progress, share card preview, and social sharing actions.
+/// Sheet presenting rank, region, or element badge progress, share card preview, and social sharing actions.
 public struct RankShareSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -14,6 +14,7 @@ public struct RankShareSheetView: View {
     public let totalCount: Int
     public let preferredRankBadge: CollectionRankBadge?
     public let regionBadge: RegionAchievementBadge?
+    public let elementBadge: ElementAchievementBadge?
 
     @State private var renderedImage: UIImage? = nil
 
@@ -22,13 +23,15 @@ public struct RankShareSheetView: View {
         unlockedCount: Int,
         totalCount: Int,
         preferredRankBadge: CollectionRankBadge? = nil,
-        regionBadge: RegionAchievementBadge? = nil
+        regionBadge: RegionAchievementBadge? = nil,
+        elementBadge: ElementAchievementBadge? = nil
     ) {
         self.category = category
         self.unlockedCount = unlockedCount
         self.totalCount = totalCount
         self.preferredRankBadge = preferredRankBadge
         self.regionBadge = regionBadge
+        self.elementBadge = elementBadge
     }
 
     private var allBadges: [CollectionRankBadge] {
@@ -48,10 +51,23 @@ public struct RankShareSheetView: View {
         if let regionBadge, regionBadge.isUnlocked {
             return .region(badge: regionBadge)
         }
+        if let elementBadge, elementBadge.isUnlocked {
+            return .element(badge: elementBadge)
+        }
         if let activeRankBadge {
             return .rank(badge: activeRankBadge, unlockedCount: unlockedCount, totalCount: totalCount)
         }
         return nil
+    }
+
+    private var navigationTitleText: String {
+        if regionBadge != nil {
+            return String(localized: "産地バッジシェア")
+        } else if elementBadge != nil {
+            return String(localized: "王道バッジシェア")
+        } else {
+            return String(localized: "称号・バッジ")
+        }
     }
 
     public var body: some View {
@@ -64,13 +80,33 @@ public struct RankShareSheetView: View {
 
                         shareActionSection(content: content)
                     } else if let lockedRegion = regionBadge {
-                        lockedRegionPreviewSection(badge: lockedRegion)
+                        lockedBadgePreviewSection(
+                            title: String(localized: "まだ産地バッジを解除していません"),
+                            subjectName: lockedRegion.groupName
+                        )
+                    } else if let lockedElement = elementBadge {
+                        lockedBadgePreviewSection(
+                            title: String(localized: "まだ王道バッジを解除していません"),
+                            subjectName: lockedElement.elementName
+                        )
                     } else if let firstBadge = allBadges.first {
                         lockedRankPreviewSection(targetBadge: firstBadge)
                     }
 
                     if let regionBadge {
-                        regionMilestonesSection(badge: regionBadge)
+                        progressMilestonesSection(
+                            title: String(localized: "\(regionBadge.groupName)の達成ステージ"),
+                            unlockedCount: regionBadge.unlockedCount,
+                            totalCount: regionBadge.totalCount,
+                            completionRate: regionBadge.completionRate
+                        )
+                    } else if let elementBadge {
+                        progressMilestonesSection(
+                            title: String(localized: "\(elementBadge.elementName)の達成ステージ"),
+                            unlockedCount: elementBadge.unlockedCount,
+                            totalCount: elementBadge.totalCount,
+                            completionRate: elementBadge.completionRate
+                        )
                     } else {
                         rankMilestonesSection
                     }
@@ -78,7 +114,7 @@ public struct RankShareSheetView: View {
                 .padding(.bottom, 24)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(regionBadge != nil ? String(localized: "産地バッジシェア") : String(localized: "称号・バッジ"))
+            .navigationTitle(navigationTitleText)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -126,20 +162,20 @@ public struct RankShareSheetView: View {
             .cornerRadius(14)
     }
 
-    private func lockedRegionPreviewSection(badge: RegionAchievementBadge) -> some View {
+    private func lockedBadgePreviewSection(title: String, subjectName: String) -> some View {
         VStack(spacing: 12) {
             Image(systemName: "lock.shield.fill")
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
 
-            Text(String(localized: "まだ産地バッジを解除していません"))
+            Text(title)
                 .font(.headline)
                 .fontWeight(.bold)
 
             Text(
                 String(
                     format: String(localized: "%@の図鑑項目を1種以上記録すると、最初のブロンズバッジが解除され、SNSでシェアできるようになります！"),
-                    badge.groupName
+                    subjectName
                 )
             )
             .font(.subheadline)
@@ -203,16 +239,21 @@ public struct RankShareSheetView: View {
         .padding(.horizontal)
     }
 
-    private func regionMilestonesSection(badge: RegionAchievementBadge) -> some View {
+    private func progressMilestonesSection(
+        title: String,
+        unlockedCount: Int,
+        totalCount: Int,
+        completionRate: Double
+    ) -> some View {
         let milestones: [(tier: CollectionRankTier, label: String, achieved: Bool)] = [
-            (.bronze, String(localized: "1種以上達成"), badge.unlockedCount >= 1),
-            (.silver, String(localized: "達成率 50% 以上"), badge.completionRate >= 0.5),
-            (.gold, String(localized: "達成率 80% 以上"), badge.completionRate >= 0.8),
-            (.platinum, String(localized: "100% 完全制覇"), badge.totalCount > 0 && badge.unlockedCount >= badge.totalCount)
+            (.bronze, String(localized: "1種以上達成"), unlockedCount >= 1),
+            (.silver, String(localized: "達成率 50% 以上"), completionRate >= 0.5),
+            (.gold, String(localized: "達成率 80% 以上"), completionRate >= 0.8),
+            (.platinum, String(localized: "100% 完全制覇"), totalCount > 0 && unlockedCount >= totalCount)
         ]
 
         return VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "\(badge.groupName)の達成ステージ"))
+            Text(title)
                 .font(.headline)
                 .fontWeight(.bold)
                 .padding(.horizontal, 4)

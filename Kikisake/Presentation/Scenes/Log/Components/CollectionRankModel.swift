@@ -320,3 +320,117 @@ public enum RegionAchievementEvaluator {
         }
     }
 }
+
+/// 王道ピックアップ要素（ブドウ品種・酒米・ビアスタイル）ごとの達成度に応じて解除されるアチーブメントバッジ
+public struct ElementAchievementBadge: Identifiable, Hashable {
+    public var id: String { "\(category.rawValue)_\(elementName)" }
+    public let category: BeverageCategory
+    public let elementName: String
+    public let unlockedCount: Int
+    public let totalCount: Int
+
+    public var completionRate: Double {
+        guard totalCount > 0 else { return 0.0 }
+        return Double(unlockedCount) / Double(totalCount)
+    }
+
+    /// 1件以上解除でブロンズ、50%以上でシルバー、80%以上でゴールド、100%でプラチナ
+    public var achievedTier: CollectionRankTier? {
+        guard unlockedCount > 0, totalCount > 0 else { return nil }
+        if unlockedCount >= totalCount {
+            return .platinum
+        } else if completionRate >= 0.8 {
+            return .gold
+        } else if completionRate >= 0.5 {
+            return .silver
+        } else {
+            return .bronze
+        }
+    }
+
+    public var isUnlocked: Bool {
+        achievedTier != nil
+    }
+
+    public var badgeTitle: String {
+        switch achievedTier {
+        case .platinum:
+            return String(format: String(localized: "%@ 完全制覇マスター"), elementName)
+        case .gold:
+            return String(format: String(localized: "%@ 熟練ハンター"), elementName)
+        case .silver:
+            return String(format: String(localized: "%@ エクスプローラー"), elementName)
+        case .bronze:
+            return String(format: String(localized: "%@ ファースト・ステップ"), elementName)
+        case nil:
+            return String(format: String(localized: "%@ バッジ"), elementName)
+        }
+    }
+}
+
+public enum ElementAchievementEvaluator {
+    /// ワイン（3産地以上）：7種
+    private static let wineElements: [LocalizedStringResource] = [
+        "シャルドネ",
+        "カベルネ・ソーヴィニヨン",
+        "ピノ・ノワール",
+        "ソーヴィニヨン・ブラン",
+        "シラー / シラーズ",
+        "リースリング",
+        "メルロ"
+    ]
+
+    /// 日本酒（3産地以上）：10種
+    private static let sakeElements: [LocalizedStringResource] = [
+        "山田錦",
+        "五百万石",
+        "美山錦",
+        "雄町",
+        "若水",
+        "玉栄",
+        "吟のさと",
+        "改良信交",
+        "ひとごこち",
+        "神力"
+    ]
+
+    /// ビール（2産地以上）：9種
+    private static let beerElements: [LocalizedStringResource] = [
+        "ピルスナー",
+        "フルーツビール",
+        "ヴァイツェン（ヘーフェヴァイツェン）",
+        "サワーエール",
+        "イングリッシュ・ペールエール",
+        "ポーター",
+        "インペリアルスタウト",
+        "IPA",
+        "ヘイジーIPA（ニューイングランドIPA）"
+    ]
+
+    public static func targetElements(for category: BeverageCategory) -> [String] {
+        switch category {
+        case .wine: wineElements.map { String(localized: $0) }
+        case .sake: sakeElements.map { String(localized: $0) }
+        case .beer: beerElements.map { String(localized: $0) }
+        }
+    }
+
+    public static func badges(
+        for category: BeverageCategory,
+        completions: [CollectionCompletionEntry]
+    ) -> [ElementAchievementBadge] {
+        let itemsByElement = Dictionary(grouping: completions, by: { $0.definition.targetElement })
+        let targets = targetElements(for: category)
+
+        return targets.compactMap { element in
+            guard let entries = itemsByElement[element], !entries.isEmpty else { return nil }
+            let unlocked = entries.filter(\.isUnlocked).count
+            return ElementAchievementBadge(
+                category: category,
+                elementName: element,
+                unlockedCount: unlocked,
+                totalCount: entries.count
+            )
+        }
+    }
+}

@@ -8,11 +8,13 @@ import SwiftUI
 public enum ShareAchievementContent {
     case rank(badge: CollectionRankBadge, unlockedCount: Int, totalCount: Int)
     case region(badge: RegionAchievementBadge)
+    case element(badge: ElementAchievementBadge)
 
     var category: BeverageCategory {
         switch self {
         case .rank(let badge, _, _): badge.category
         case .region(let badge): badge.category
+        case .element(let badge): badge.category
         }
     }
 
@@ -20,6 +22,7 @@ public enum ShareAchievementContent {
         switch self {
         case .rank(let badge, _, _): badge.tier
         case .region(let badge): badge.achievedTier ?? .bronze
+        case .element(let badge): badge.achievedTier ?? .bronze
         }
     }
 
@@ -30,6 +33,9 @@ public enum ShareAchievementContent {
         case .region(let badge):
             let tierName = badge.achievedTier?.tierName ?? String(localized: "達成")
             return "\(badge.category.displayName) • \(badge.groupName) \(tierName)"
+        case .element(let badge):
+            let tierName = badge.achievedTier?.tierName ?? String(localized: "達成")
+            return "\(badge.category.displayName) • \(badge.elementName) \(tierName)"
         }
     }
 
@@ -37,6 +43,7 @@ public enum ShareAchievementContent {
         switch self {
         case .rank(let badge, _, _): badge.title
         case .region(let badge): badge.badgeTitle
+        case .element(let badge): badge.badgeTitle
         }
     }
 
@@ -52,6 +59,14 @@ public enum ShareAchievementContent {
                 badge.totalCount,
                 badge.completionRate * 100
             )
+        case .element(let badge):
+            return String(
+                format: String(localized: "「%@」の図鑑を %d/%d 産地（%.0f%%）達成"),
+                badge.elementName,
+                badge.unlockedCount,
+                badge.totalCount,
+                badge.completionRate * 100
+            )
         }
     }
 
@@ -60,6 +75,8 @@ public enum ShareAchievementContent {
         case .rank(_, let unlocked, let total):
             return "\(unlocked) / \(total)"
         case .region(let badge):
+            return "\(badge.unlockedCount) / \(badge.totalCount)"
+        case .element(let badge):
             return "\(badge.unlockedCount) / \(badge.totalCount)"
         }
     }
@@ -85,11 +102,21 @@ public enum ShareAchievementContent {
                 badge.unlockedCount,
                 badge.totalCount
             )
+        case .element(let badge):
+            let tierName = badge.achievedTier?.tierName ?? ""
+            return String(
+                format: String(localized: "【Kikisake 王道バッジ】%@の「%@」（%@）を獲得しました！（%d/%d産地達成） #Kikisake"),
+                badge.category.displayName,
+                badge.badgeTitle,
+                tierName,
+                badge.unlockedCount,
+                badge.totalCount
+            )
         }
     }
 }
 
-/// Shareable graphic card displaying an achieved rank or region achievement badge.
+/// Shareable graphic card displaying an achieved rank, region, or element achievement badge.
 public struct RankShareCardView: View {
     private let content: ShareAchievementContent
 
@@ -99,6 +126,10 @@ public struct RankShareCardView: View {
 
     public init(regionBadge: RegionAchievementBadge) {
         self.content = .region(badge: regionBadge)
+    }
+
+    public init(elementBadge: ElementAchievementBadge) {
+        self.content = .element(badge: elementBadge)
     }
 
     public init(content: ShareAchievementContent) {

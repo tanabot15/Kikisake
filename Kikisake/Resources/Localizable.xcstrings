@@ -7205,17 +7205,6 @@
         }
       }
     },
-    "ビアスタイル (例: IPA, Stout)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beer Style (e.g., IPA, Stout)"
-          }
-        }
-      }
-    },
     "ビアスタイルの予想" : {
       "localizations" : {
         "en" : {
@@ -7607,7 +7596,14 @@
       }
     },
     "ブドウ品種・使用米のプリセット絞り込みは、上の「酒種」を選択すると利用できます。" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a 'Category' above to use preset filters for grape varieties and sake rice."
+          }
+        }
+      }
     },
     "ブドウ品種と割合の予想" : {
       "localizations" : {
@@ -12602,7 +12598,14 @@
       }
     },
     "商品情報が見つかりませんでした。通信環境を確認して再度お試しください。" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product information could not be found. Please check your connection and try again."
+          }
+        }
+      }
     },
     "喜多屋、若波 の山田錦" : {
       "localizations" : {
@@ -12685,7 +12688,14 @@
       }
     },
     "国・都道府県から選択" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select by Country or Prefecture"
+          }
+        }
+      }
     },
     "国中 (甲府・大月)" : {
       "localizations" : {
@@ -12808,7 +12818,14 @@
       }
     },
     "地域グループでまとめて指定" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select by Region Group"
+          }
+        }
+      }
     },
     "城島 (久留米)" : {
       "localizations" : {
@@ -13911,7 +13928,14 @@
       }
     },
     "復元可能な購入履歴が見つかりませんでした。" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No restorable purchases found."
+          }
+        }
+      }
     },
     "復元完了" : {
       "localizations" : {
@@ -14033,19 +14057,15 @@
         }
       }
     },
-    "承認待ちです。" : {
-      "extractionState" : "stale",
+    "承認待ちです。完了後に自動で反映されます。" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pending approval."
+            "value" : "Pending approval. It will be applied automatically once completed."
           }
         }
       }
-    },
-    "承認待ちです。完了後に自動で反映されます。" : {
-
     },
     "招徳、城陽 の山田錦" : {
       "localizations" : {
@@ -15919,17 +15939,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origin"
-          }
-        }
-      }
-    },
-    "生産地（複数選択可）" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origins (Multiple)"
           }
         }
       }
@@ -18506,17 +18515,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selected Color:"
-          }
-        }
-      }
-    },
-    "選択可能な生産地がありません" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Origins Available"
           }
         }
       }

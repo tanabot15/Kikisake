@@ -144,6 +144,17 @@ public final class LogViewModel {
         collectionSelectedTargetElements.removeAll()
         collectionTargetElementFilter = ""
     }
+    
+    /// バッジ画面の「〇〇の図鑑項目を見る」から王道要素（品種・酒米・スタイル）で絞り込む際のヘルパー
+    public func applyCollectionElementFilter(category: BeverageCategory, elementName: String) {
+        collectionCategoryFilter = category
+        collectionSelectedBadgeGroups.removeAll()
+        collectionSelectedRegions.removeAll()
+        collectionRegionFilter = ""
+        collectionTargetRegions = []
+        collectionSelectedTargetElements = [elementName]
+        collectionTargetElementFilter = elementName
+    }
 
     public func filteredLogs(_ logs: [TastingLog]) -> [TastingLog] {
         let filtered = logs.filter { log in
