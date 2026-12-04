@@ -10,10 +10,6 @@
 		D90441E6307E817B00EF4807 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D90441E1307E817B00EF4807 /* Assets.xcassets */; };
 		D90441E7307E817B00EF4807 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90441E2307E817B00EF4807 /* MainTabView.swift */; };
 		D90441E9307E817B00EF4807 /* KikisakeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90441E4307E817B00EF4807 /* KikisakeApp.swift */; };
-		D90441F3307E83F600EF4807 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90441F2307E83F600EF4807 /* AppState.swift */; };
-		D904420D307E84CD00EF4807 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904420C307E84CD00EF4807 /* Formatters.swift */; };
-		D904420F307E84D800EF4807 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904420E307E84D800EF4807 /* Logger.swift */; };
-		D9044211307E84E100EF4807 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044210307E84E100EF4807 /* AppConstants.swift */; };
 		D9044213307E84EB00EF4807 /* ModelContainerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044212307E84EB00EF4807 /* ModelContainerManager.swift */; };
 		D9044215307E84F600EF4807 /* BeverageItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044214307E84F600EF4807 /* BeverageItem.swift */; };
 		D9044217307E850500EF4807 /* TastingLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044216307E850500EF4807 /* TastingLog.swift */; };
@@ -97,8 +93,8 @@
 		D9FB6D2330B7E48400D105C9 /* AddBlindResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2230B7E48400D105C9 /* AddBlindResultView.swift */; };
 		D9FB6D2530B94AF600D105C9 /* BlindAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2430B94AF600D105C9 /* BlindAnalyticsView.swift */; };
 		D9FB6D2730BB01C700D105C9 /* AchievementBadgesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2630BB01C700D105C9 /* AchievementBadgesView.swift */; };
-		D9FB6D2930C2890500D105C9 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2830C2890500D105C9 /* Extensions.swift */; };
 		D9FB6D2B30C2899B00D105C9 /* UseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2A30C2899B00D105C9 /* UseCases.swift */; };
+		D9FB6D2F30C2992C00D105C9 /* AppUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2E30C2992C00D105C9 /* AppUtilities.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -106,10 +102,6 @@
 		D90441E1307E817B00EF4807 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D90441E2307E817B00EF4807 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		D90441E4307E817B00EF4807 /* KikisakeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KikisakeApp.swift; sourceTree = "<group>"; };
-		D90441F2307E83F600EF4807 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
-		D904420C307E84CD00EF4807 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
-		D904420E307E84D800EF4807 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
-		D9044210307E84E100EF4807 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		D9044212307E84EB00EF4807 /* ModelContainerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerManager.swift; sourceTree = "<group>"; };
 		D9044214307E84F600EF4807 /* BeverageItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeverageItem.swift; sourceTree = "<group>"; };
 		D9044216307E850500EF4807 /* TastingLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TastingLog.swift; sourceTree = "<group>"; };
@@ -194,8 +186,8 @@
 		D9FB6D2230B7E48400D105C9 /* AddBlindResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBlindResultView.swift; sourceTree = "<group>"; };
 		D9FB6D2430B94AF600D105C9 /* BlindAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlindAnalyticsView.swift; sourceTree = "<group>"; };
 		D9FB6D2630BB01C700D105C9 /* AchievementBadgesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBadgesView.swift; sourceTree = "<group>"; };
-		D9FB6D2830C2890500D105C9 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		D9FB6D2A30C2899B00D105C9 /* UseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UseCases.swift; sourceTree = "<group>"; };
+		D9FB6D2E30C2992C00D105C9 /* AppUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtilities.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -234,7 +226,6 @@
 			children = (
 				D90441EA307E832E00EF4807 /* App */,
 				D90441EB307E833C00EF4807 /* Core */,
-				D90441ED307E837500EF4807 /* Domain */,
 				D90441EC307E836900EF4807 /* Data */,
 				D90441F0307E838F00EF4807 /* Presentation */,
 				D90441F1307E83A600EF4807 /* Resources */,
@@ -246,7 +237,6 @@
 			isa = PBXGroup;
 			children = (
 				D90441E4307E817B00EF4807 /* KikisakeApp.swift */,
-				D90441F2307E83F600EF4807 /* AppState.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -254,9 +244,9 @@
 		D90441EB307E833C00EF4807 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				D90441F4307E840600EF4807 /* Constants */,
-				D90441F6307E841400EF4807 /* Extensions */,
-				D90441F5307E840C00EF4807 /* Utils */,
+				D9FB6D2E30C2992C00D105C9 /* AppUtilities.swift */,
+				D9FB6D2A30C2899B00D105C9 /* UseCases.swift */,
+				D904421C307E852C00EF4807 /* BeverageCategory.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -273,15 +263,6 @@
 				D9FB6D0530B325A600D105C9 /* Preview */,
 			);
 			path = Data;
-			sourceTree = "<group>";
-		};
-		D90441ED307E837500EF4807 /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				D90441FB307E844600EF4807 /* Entities */,
-				D90441FA307E844000EF4807 /* UseCases */,
-			);
-			path = Domain;
 			sourceTree = "<group>";
 		};
 		D90441F0307E838F00EF4807 /* Presentation */ = {
@@ -304,31 +285,6 @@
 				D904426E3088ACCE00EF4807 /* AdMobConfig.plist */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		D90441F4307E840600EF4807 /* Constants */ = {
-			isa = PBXGroup;
-			children = (
-				D9044210307E84E100EF4807 /* AppConstants.swift */,
-			);
-			path = Constants;
-			sourceTree = "<group>";
-		};
-		D90441F5307E840C00EF4807 /* Utils */ = {
-			isa = PBXGroup;
-			children = (
-				D904420C307E84CD00EF4807 /* Formatters.swift */,
-				D904420E307E84D800EF4807 /* Logger.swift */,
-			);
-			path = Utils;
-			sourceTree = "<group>";
-		};
-		D90441F6307E841400EF4807 /* Extensions */ = {
-			isa = PBXGroup;
-			children = (
-				D9FB6D2830C2890500D105C9 /* Extensions.swift */,
-			);
-			path = Extensions;
 			sourceTree = "<group>";
 		};
 		D90441F7307E842100EF4807 /* Repositories */ = {
@@ -358,22 +314,6 @@
 				D9044212307E84EB00EF4807 /* ModelContainerManager.swift */,
 			);
 			path = Persistence;
-			sourceTree = "<group>";
-		};
-		D90441FA307E844000EF4807 /* UseCases */ = {
-			isa = PBXGroup;
-			children = (
-				D9FB6D2A30C2899B00D105C9 /* UseCases.swift */,
-			);
-			path = UseCases;
-			sourceTree = "<group>";
-		};
-		D90441FB307E844600EF4807 /* Entities */ = {
-			isa = PBXGroup;
-			children = (
-				D904421C307E852C00EF4807 /* BeverageCategory.swift */,
-			);
-			path = Entities;
 			sourceTree = "<group>";
 		};
 		D90441FC307E845500EF4807 /* Scenes */ = {
@@ -806,12 +746,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D90441F3307E83F600EF4807 /* AppState.swift in Sources */,
 				D9FB6CF230B182F700D105C9 /* TimelineSectionView.swift in Sources */,
 				D90442523081A45200EF4807 /* AddStep3AromaView.swift in Sources */,
 				D9044223307E856F00EF4807 /* CustomSlider.swift in Sources */,
 				D904425B308368BF00EF4807 /* AddLocationSheetView.swift in Sources */,
-				D9044211307E84E100EF4807 /* AppConstants.swift in Sources */,
 				D904427F308CF04500EF4807 /* CellarGridView.swift in Sources */,
 				D904F0B330AC7A980046D409 /* TimelineRowView.swift in Sources */,
 				D904F0A730A2AF820046D409 /* SteppedNumberField.swift in Sources */,
@@ -838,7 +776,6 @@
 				D904421D307E852C00EF4807 /* BeverageCategory.swift in Sources */,
 				D95082593090D9720045BF8E /* BackupManager.swift in Sources */,
 				D9044271308AFA4E00EF4807 /* LogFilterSheet.swift in Sources */,
-				D9FB6D2930C2890500D105C9 /* Extensions.swift in Sources */,
 				D9FB6CF630B1844700D105C9 /* RankShareSheetView.swift in Sources */,
 				D9FB6D0230B1CC9600D105C9 /* InventoryLocationCardView.swift in Sources */,
 				D9508261309D8B530045BF8E /* TastingCustomizationManager.swift in Sources */,
@@ -853,6 +790,7 @@
 				D904425D3085D33000EF4807 /* TastingCardShareView.swift in Sources */,
 				D9044233307E85C300EF4807 /* AnalyticsView.swift in Sources */,
 				D90442613086031D00EF4807 /* MatrixAnalysisCardView.swift in Sources */,
+				D9FB6D2F30C2992C00D105C9 /* AppUtilities.swift in Sources */,
 				D9044289308F136400EF4807 /* PaywallView.swift in Sources */,
 				D90441E7307E817B00EF4807 /* MainTabView.swift in Sources */,
 				D904425F308602FD00EF4807 /* TasteRadarCardView.swift in Sources */,
@@ -877,12 +815,10 @@
 				D9044213307E84EB00EF4807 /* ModelContainerManager.swift in Sources */,
 				D9044264308638D500EF4807 /* BoardingView.swift in Sources */,
 				D904F0AB30A73FFA0046D409 /* CollectionViewModel.swift in Sources */,
-				D904420D307E84CD00EF4807 /* Formatters.swift in Sources */,
 				D904424C307F3C8D00EF4807 /* PreviewSampleLoader.swift in Sources */,
 				D9044215307E84F600EF4807 /* BeverageItem.swift in Sources */,
 				D90442563081E26F00EF4807 /* BeverageSpecificMetadata.swift in Sources */,
 				D9FB6D0430B1CD4000D105C9 /* TastingCustomizationEditSheets.swift in Sources */,
-				D904420F307E84D800EF4807 /* Logger.swift in Sources */,
 				D950826930A1E7AD0045BF8E /* RegionPresetOptions.swift in Sources */,
 				D904F0AF30A94F220046D409 /* CollectionRankModel.swift in Sources */,
 				D9044259308366C300EF4807 /* StorageLocation.swift in Sources */,
