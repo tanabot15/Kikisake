@@ -195,23 +195,10 @@ public enum TastingOptions {
         return defaults + TastingCustomizationManager.shared.customBalances
     }
 
-    /// 酒種・タイプに応じた外観カラーオプションを取得（薄い色〜濃い色の順にソート、カスタム要素を統合）
+    /// 酒種・タイプに応じた外観カラーオプションを取得
     public static func colorOptions(for category: BeverageCategory?, wineType: String = "赤") -> [ColorOption] {
         guard let category else {
-            var allOptions: [ColorOption] = []
-            var seenNames = Set<String>()
-
-            let combinations: [(BeverageCategory, String)] = [
-                (.wine, "赤"), (.wine, "白"), (.wine, "ロゼ"), (.wine, "オレンジ"),
-                (.sake, "赤"), (.beer, "赤")
-            ]
-
-            for (cat, wType) in combinations {
-                for option in colorOptions(for: cat, wineType: wType) where seenNames.insert(option.name).inserted {
-                    allOptions.append(option)
-                }
-            }
-            return allOptions
+            return combinedColorOptions(wineType: wineType)
         }
 
         let specs: [RGBAColorSpec]
@@ -237,122 +224,154 @@ public enum TastingOptions {
         return baseOptions + customColorsMapped
     }
 
+    private static func combinedColorOptions(wineType: String) -> [ColorOption] {
+        var allOptions: [ColorOption] = []
+        var seenNames = Set<String>()
+
+        let combinations: [(BeverageCategory, String)] = [
+            (.wine, "赤"), (.wine, "白"), (.wine, "ロゼ"), (.wine, "オレンジ"),
+            (.sake, wineType), (.beer, wineType)
+        ]
+
+        for (cat, wType) in combinations {
+            for option in colorOptions(for: cat, wineType: wType) where seenNames.insert(option.name).inserted {
+                allOptions.append(option)
+            }
+        }
+        return allOptions
+    }
+
     /// 香りカテゴリ一覧を取得（カスタム香りタグを統合）
     public static func aromaCategories(for category: BeverageCategory?, wineType: String = "赤") -> [AromaCategory] {
         guard let category else {
-            var tagSet = Set<String>()
-            var combinedTags: [AromaTag] = []
-
-            for cat in [BeverageCategory.wine, .sake, .beer] {
-                for aromaCategory in aromaCategories(for: cat, wineType: wineType) {
-                    for tag in aromaCategory.tags where tagSet.insert(tag.name).inserted {
-                        combinedTags.append(tag)
-                    }
-                }
-            }
-            return [AromaCategory(title: String(localized: "すべての香り要素"), tags: combinedTags)]
+            return combinedAromaCategories(wineType: wineType)
         }
 
-        var categories: [AromaCategory]
+        let baseCategories: [AromaCategory]
         switch category {
         case .wine:
-            categories = wineAromaCategories(for: wineType)
+            baseCategories = wineAromaCategories(for: wineType)
         case .sake:
-            categories = sakeAromaCategories
+            baseCategories = sakeAromaCategories
         case .beer:
-            categories = beerAromaCategories
+            baseCategories = beerAromaCategories
         }
 
-        let customAromas = TastingCustomizationManager.shared.customAromas
-        if !customAromas.isEmpty {
-            categories = categories.map { cat in
-                let matchingCustoms = customAromas.filter { $0.categoryTitle == cat.title }
-                guard !matchingCustoms.isEmpty else { return cat }
-                let mergedTags = cat.tags + matchingCustoms.map { AromaTag($0.name, isPro: true) }
-                return AromaCategory(title: cat.title, tags: mergedTags)
+        return mergeCustomAromas(into: baseCategories)
+    }
+
+    private static func combinedAromaCategories(wineType: String) -> [AromaCategory] {
+        var tagSet = Set<String>()
+        var combinedTags: [AromaTag] = []
+
+        for cat in BeverageCategory.allCases {
+            for aromaCategory in aromaCategories(for: cat, wineType: wineType) {
+                for tag in aromaCategory.tags where tagSet.insert(tag.name).inserted {
+                    combinedTags.append(tag)
+                }
             }
         }
+        return [AromaCategory(title: String(localized: "すべての香り要素"), tags: combinedTags)]
+    }
 
-        return categories
+    private static func mergeCustomAromas(into categories: [AromaCategory]) -> [AromaCategory] {
+        let customAromas = TastingCustomizationManager.shared.customAromas
+        guard !customAromas.isEmpty else { return categories }
+
+        return categories.map { cat in
+            let matchingCustoms = customAromas.filter { $0.categoryTitle == cat.title }
+            guard !matchingCustoms.isEmpty else { return cat }
+            let mergedTags = cat.tags + matchingCustoms.map { AromaTag($0.name, isPro: true) }
+            return AromaCategory(title: cat.title, tags: mergedTags)
+        }
     }
 
     // MARK: Color Specs
 
     private static func wineColorSpecs(for wineType: String) -> [RGBAColorSpec] {
-        if wineType == "白" || wineType == "スパークリング" {
-            return [
-                .init(name: "プラチナ", r: 0.95, g: 0.95, b: 0.90, hex: "#F2F2E6", isPro: true),
-                .init(name: "ペール・イエロー", r: 0.98, g: 0.96, b: 0.75, hex: "#FAF5BF", isPro: false),
-                .init(name: "シャンパン", r: 0.96, g: 0.92, b: 0.78, hex: "#F4EBC7", isPro: false),
-                .init(name: "レモン・イエロー", r: 0.95, g: 0.93, b: 0.60, hex: "#F3ED99", isPro: false),
-                .init(name: "ストロー・イエロー", r: 0.95, g: 0.90, b: 0.50, hex: "#F3E680", isPro: false),
-                .init(name: "カナリー", r: 0.98, g: 0.92, b: 0.40, hex: "#FAEB66", isPro: true),
-                .init(name: "グリーン・イエロー", r: 0.85, g: 0.92, b: 0.60, hex: "#D9EB99", isPro: true),
-                .init(name: "ライム", r: 0.90, g: 0.95, b: 0.70, hex: "#E6F2B3", isPro: true),
-                .init(name: "ペール・ゴールド", r: 0.92, g: 0.88, b: 0.60, hex: "#EBE099", isPro: true),
-                .init(name: "ストロー", r: 0.90, g: 0.85, b: 0.55, hex: "#E6D98C", isPro: false),
-                .init(name: "麦わら金色", r: 0.86, g: 0.78, b: 0.45, hex: "#DBC773", isPro: false),
-                .init(name: "ゴールデン・イエロー", r: 0.92, g: 0.82, b: 0.30, hex: "#EBD14D", isPro: true),
-                .init(name: "マドラス", r: 0.88, g: 0.72, b: 0.35, hex: "#E0B859", isPro: true),
-                .init(name: "ゴールド", r: 0.88, g: 0.75, b: 0.20, hex: "#E0BF33", isPro: false),
-                .init(name: "トパーズ", r: 0.82, g: 0.65, b: 0.25, hex: "#D1A640", isPro: true),
-                .init(name: "ハニー", r: 0.85, g: 0.70, b: 0.30, hex: "#D9B34D", isPro: true),
-                .init(name: "オールド・ゴールド", r: 0.75, g: 0.60, b: 0.20, hex: "#BF9933", isPro: true),
-                .init(name: "ブロンズ・ホワイト", r: 0.70, g: 0.55, b: 0.25, hex: "#B38C40", isPro: true),
-                .init(name: "アンバー", r: 0.80, g: 0.62, b: 0.20, hex: "#CC9E33", isPro: false),
-                .init(name: "ダーク・ゴールド", r: 0.65, g: 0.48, b: 0.15, hex: "#A67A26", isPro: true)
-            ]
-        } else if wineType == "ロゼ" {
-            return [
-                .init(name: "チェリー・ブロッサム", r: 0.98, g: 0.80, b: 0.82, hex: "#FACDD1", isPro: false),
-                .init(name: "ピーチ・スキン", r: 0.96, g: 0.80, b: 0.70, hex: "#F5CCB3", isPro: true),
-                .init(name: "サーモン・ピンク", r: 0.96, g: 0.72, b: 0.65, hex: "#F5B8A6", isPro: false),
-                .init(name: "ラズベリー・ピンク", r: 0.95, g: 0.70, b: 0.75, hex: "#F2B3BF", isPro: true),
-                .init(name: "コーラル・ピンク", r: 0.95, g: 0.65, b: 0.60, hex: "#F3A699", isPro: false),
-                .init(name: "ストロベリー・ピンク", r: 0.92, g: 0.58, b: 0.62, hex: "#EB949E", isPro: true),
-                .init(name: "オニオン・スキン", r: 0.88, g: 0.68, b: 0.55, hex: "#E0AD8C", isPro: true),
-                .init(name: "ラベンダー・ローズ", r: 0.85, g: 0.60, b: 0.65, hex: "#D999A6", isPro: true),
-                .init(name: "アザミ色", r: 0.80, g: 0.50, b: 0.55, hex: "#CC808C", isPro: false),
-                .init(name: "チェリー・ピンク", r: 0.85, g: 0.45, b: 0.50, hex: "#D97380", isPro: true)
-            ]
-        } else if wineType == "オレンジ" {
-            return [
-                .init(name: "アプリコット", r: 0.95, g: 0.65, b: 0.35, hex: "#F3A659", isPro: false),
-                .init(name: "タンジェリン", r: 0.96, g: 0.60, b: 0.25, hex: "#F59940", isPro: false),
-                .init(name: "ピーチ・アンバー", r: 0.88, g: 0.60, b: 0.35, hex: "#E09959", isPro: true),
-                .init(name: "アンバー・オレンジ", r: 0.92, g: 0.55, b: 0.20, hex: "#EB8C33", isPro: false),
-                .init(name: "サフラン", r: 0.90, g: 0.68, b: 0.20, hex: "#E6AD33", isPro: true),
-                .init(name: "コッパー", r: 0.85, g: 0.48, b: 0.25, hex: "#D97A40", isPro: true),
-                .init(name: "オーカー（黄土）", r: 0.82, g: 0.52, b: 0.25, hex: "#D18540", isPro: true),
-                .init(name: "ブロンズ", r: 0.80, g: 0.50, b: 0.30, hex: "#CC804D", isPro: true),
-                .init(name: "テラコッタ", r: 0.78, g: 0.42, b: 0.22, hex: "#C76B38", isPro: false),
-                .init(name: "マホガニー・オレンジ", r: 0.70, g: 0.35, b: 0.18, hex: "#B3592E", isPro: true)
-            ]
-        } else {
-            return [
-                .init(name: "ストロベリー・レッド", r: 0.85, g: 0.25, b: 0.35, hex: "#D94059", isPro: true),
-                .init(name: "スカーレット", r: 0.88, g: 0.15, b: 0.20, hex: "#E02633", isPro: true),
-                .init(name: "ラズベリーレッド", r: 0.80, g: 0.20, b: 0.30, hex: "#CC334D", isPro: false),
-                .init(name: "チェリーレッド", r: 0.70, g: 0.15, b: 0.25, hex: "#B32640", isPro: false),
-                .init(name: "クリムゾン", r: 0.65, g: 0.08, b: 0.20, hex: "#A61433", isPro: true),
-                .init(name: "ルビーレッド", r: 0.60, g: 0.10, b: 0.20, hex: "#991A33", isPro: false),
-                .init(name: "レンガ/ブリック", r: 0.60, g: 0.25, b: 0.20, hex: "#994033", isPro: true),
-                .init(name: "オールド・ルビー", r: 0.55, g: 0.22, b: 0.25, hex: "#8C3840", isPro: true),
-                .init(name: "赤褐色", r: 0.52, g: 0.20, b: 0.15, hex: "#853326", isPro: false),
-                .init(name: "ガーネット", r: 0.50, g: 0.15, b: 0.20, hex: "#802633", isPro: false),
-                .init(name: "ボルドー", r: 0.50, g: 0.08, b: 0.18, hex: "#80142E", isPro: false),
-                .init(name: "プラム", r: 0.48, g: 0.12, b: 0.28, hex: "#7A1F47", isPro: true),
-                .init(name: "パープル", r: 0.45, g: 0.10, b: 0.30, hex: "#731A4D", isPro: true),
-                .init(name: "ダーク・ルビー", r: 0.45, g: 0.05, b: 0.15, hex: "#730D26", isPro: true),
-                .init(name: "ダーク・ガーネット", r: 0.45, g: 0.20, b: 0.20, hex: "#733333", isPro: true),
-                .init(name: "バーガンディ", r: 0.42, g: 0.06, b: 0.15, hex: "#6B0F26", isPro: true),
-                .init(name: "マホガニー", r: 0.40, g: 0.15, b: 0.10, hex: "#66261A", isPro: true),
-                .init(name: "マルーン", r: 0.40, g: 0.10, b: 0.18, hex: "#661A2E", isPro: true),
-                .init(name: "ダーク・チェリー", r: 0.38, g: 0.08, b: 0.15, hex: "#611426", isPro: true),
-                .init(name: "黒赤色（ノワール）", r: 0.25, g: 0.05, b: 0.08, hex: "#400D14", isPro: true)
-            ]
+        switch wineType {
+        case "白", "スパークリング":
+            return whiteOrSparklingWineColorSpecs
+        case "ロゼ":
+            return roseWineColorSpecs
+        case "オレンジ":
+            return orangeWineColorSpecs
+        default:
+            return redWineColorSpecs
         }
     }
+
+    private static let whiteOrSparklingWineColorSpecs: [RGBAColorSpec] = [
+        .init(name: "プラチナ", r: 0.95, g: 0.95, b: 0.90, hex: "#F2F2E6", isPro: true),
+        .init(name: "ペール・イエロー", r: 0.98, g: 0.96, b: 0.75, hex: "#FAF5BF", isPro: false),
+        .init(name: "シャンパン", r: 0.96, g: 0.92, b: 0.78, hex: "#F4EBC7", isPro: false),
+        .init(name: "レモン・イエロー", r: 0.95, g: 0.93, b: 0.60, hex: "#F3ED99", isPro: false),
+        .init(name: "ストロー・イエロー", r: 0.95, g: 0.90, b: 0.50, hex: "#F3E680", isPro: false),
+        .init(name: "カナリー", r: 0.98, g: 0.92, b: 0.40, hex: "#FAEB66", isPro: true),
+        .init(name: "グリーン・イエロー", r: 0.85, g: 0.92, b: 0.60, hex: "#D9EB99", isPro: true),
+        .init(name: "ライム", r: 0.90, g: 0.95, b: 0.70, hex: "#E6F2B3", isPro: true),
+        .init(name: "ペール・ゴールド", r: 0.92, g: 0.88, b: 0.60, hex: "#EBE099", isPro: true),
+        .init(name: "ストロー", r: 0.90, g: 0.85, b: 0.55, hex: "#E6D98C", isPro: false),
+        .init(name: "麦わら金色", r: 0.86, g: 0.78, b: 0.45, hex: "#DBC773", isPro: false),
+        .init(name: "ゴールデン・イエロー", r: 0.92, g: 0.82, b: 0.30, hex: "#EBD14D", isPro: true),
+        .init(name: "マドラス", r: 0.88, g: 0.72, b: 0.35, hex: "#E0B859", isPro: true),
+        .init(name: "ゴールド", r: 0.88, g: 0.75, b: 0.20, hex: "#E0BF33", isPro: false),
+        .init(name: "トパーズ", r: 0.82, g: 0.65, b: 0.25, hex: "#D1A640", isPro: true),
+        .init(name: "ハニー", r: 0.85, g: 0.70, b: 0.30, hex: "#D9B34D", isPro: true),
+        .init(name: "オールド・ゴールド", r: 0.75, g: 0.60, b: 0.20, hex: "#BF9933", isPro: true),
+        .init(name: "ブロンズ・ホワイト", r: 0.70, g: 0.55, b: 0.25, hex: "#B38C40", isPro: true),
+        .init(name: "アンバー", r: 0.80, g: 0.62, b: 0.20, hex: "#CC9E33", isPro: false),
+        .init(name: "ダーク・ゴールド", r: 0.65, g: 0.48, b: 0.15, hex: "#A67A26", isPro: true)
+    ]
+
+    private static let roseWineColorSpecs: [RGBAColorSpec] = [
+        .init(name: "チェリー・ブロッサム", r: 0.98, g: 0.80, b: 0.82, hex: "#FACDD1", isPro: false),
+        .init(name: "ピーチ・スキン", r: 0.96, g: 0.80, b: 0.70, hex: "#F5CCB3", isPro: true),
+        .init(name: "サーモン・ピンク", r: 0.96, g: 0.72, b: 0.65, hex: "#F5B8A6", isPro: false),
+        .init(name: "ラズベリー・ピンク", r: 0.95, g: 0.70, b: 0.75, hex: "#F2B3BF", isPro: true),
+        .init(name: "コーラル・ピンク", r: 0.95, g: 0.65, b: 0.60, hex: "#F3A699", isPro: false),
+        .init(name: "ストロベリー・ピンク", r: 0.92, g: 0.58, b: 0.62, hex: "#EB949E", isPro: true),
+        .init(name: "オニオン・スキン", r: 0.88, g: 0.68, b: 0.55, hex: "#E0AD8C", isPro: true),
+        .init(name: "ラベンダー・ローズ", r: 0.85, g: 0.60, b: 0.65, hex: "#D999A6", isPro: true),
+        .init(name: "アザミ色", r: 0.80, g: 0.50, b: 0.55, hex: "#CC808C", isPro: false),
+        .init(name: "チェリー・ピンク", r: 0.85, g: 0.45, b: 0.50, hex: "#D97380", isPro: true)
+    ]
+
+    private static let orangeWineColorSpecs: [RGBAColorSpec] = [
+        .init(name: "アプリコット", r: 0.95, g: 0.65, b: 0.35, hex: "#F3A659", isPro: false),
+        .init(name: "タンジェリン", r: 0.96, g: 0.60, b: 0.25, hex: "#F59940", isPro: false),
+        .init(name: "ピーチ・アンバー", r: 0.88, g: 0.60, b: 0.35, hex: "#E09959", isPro: true),
+        .init(name: "アンバー・オレンジ", r: 0.92, g: 0.55, b: 0.20, hex: "#EB8C33", isPro: false),
+        .init(name: "サフラン", r: 0.90, g: 0.68, b: 0.20, hex: "#E6AD33", isPro: true),
+        .init(name: "コッパー", r: 0.85, g: 0.48, b: 0.25, hex: "#D97A40", isPro: true),
+        .init(name: "オーカー（黄土）", r: 0.82, g: 0.52, b: 0.25, hex: "#D18540", isPro: true),
+        .init(name: "ブロンズ", r: 0.80, g: 0.50, b: 0.30, hex: "#CC804D", isPro: true),
+        .init(name: "テラコッタ", r: 0.78, g: 0.42, b: 0.22, hex: "#C76B38", isPro: false),
+        .init(name: "マホガニー・オレンジ", r: 0.70, g: 0.35, b: 0.18, hex: "#B3592E", isPro: true)
+    ]
+
+    private static let redWineColorSpecs: [RGBAColorSpec] = [
+        .init(name: "ストロベリー・レッド", r: 0.85, g: 0.25, b: 0.35, hex: "#D94059", isPro: true),
+        .init(name: "スカーレット", r: 0.88, g: 0.15, b: 0.20, hex: "#E02633", isPro: true),
+        .init(name: "ラズベリーレッド", r: 0.80, g: 0.20, b: 0.30, hex: "#CC334D", isPro: false),
+        .init(name: "チェリーレッド", r: 0.70, g: 0.15, b: 0.25, hex: "#B32640", isPro: false),
+        .init(name: "クリムゾン", r: 0.65, g: 0.08, b: 0.20, hex: "#A61433", isPro: true),
+        .init(name: "ルビーレッド", r: 0.60, g: 0.10, b: 0.20, hex: "#991A33", isPro: false),
+        .init(name: "レンガ/ブリック", r: 0.60, g: 0.25, b: 0.20, hex: "#994033", isPro: true),
+        .init(name: "オールド・ルビー", r: 0.55, g: 0.22, b: 0.25, hex: "#8C3840", isPro: true),
+        .init(name: "赤褐色", r: 0.52, g: 0.20, b: 0.15, hex: "#853326", isPro: false),
+        .init(name: "ガーネット", r: 0.50, g: 0.15, b: 0.20, hex: "#802633", isPro: false),
+        .init(name: "ボルドー", r: 0.50, g: 0.08, b: 0.18, hex: "#80142E", isPro: false),
+        .init(name: "プラム", r: 0.48, g: 0.12, b: 0.28, hex: "#7A1F47", isPro: true),
+        .init(name: "パープル", r: 0.45, g: 0.10, b: 0.30, hex: "#731A4D", isPro: true),
+        .init(name: "ダーク・ルビー", r: 0.45, g: 0.05, b: 0.15, hex: "#730D26", isPro: true),
+        .init(name: "ダーク・ガーネット", r: 0.45, g: 0.20, b: 0.20, hex: "#733333", isPro: true),
+        .init(name: "バーガンディ", r: 0.42, g: 0.06, b: 0.15, hex: "#6B0F26", isPro: true),
+        .init(name: "マホガニー", r: 0.40, g: 0.15, b: 0.10, hex: "#66261A", isPro: true),
+        .init(name: "マルーン", r: 0.40, g: 0.10, b: 0.18, hex: "#661A2E", isPro: true),
+        .init(name: "ダーク・チェリー", r: 0.38, g: 0.08, b: 0.15, hex: "#611426", isPro: true),
+        .init(name: "黒赤色（ノワール）", r: 0.25, g: 0.05, b: 0.08, hex: "#400D14", isPro: true)
+    ]
 
     private static let sakeColorSpecs: [RGBAColorSpec] = [
         .init(name: "無色透明", r: 0.95, g: 0.95, b: 0.97, hex: "#F2F2F7", isPro: false),
@@ -412,78 +431,87 @@ public enum TastingOptions {
     }
 
     private static func wineAromaCategories(for wineType: String) -> [AromaCategory] {
-        if wineType == "白" || wineType == "スパークリング" {
-            return [
-                makeCategory("果実", [
-                    ("柑橘類", false), ("青リンゴ", false), ("リンゴ", false), ("洋梨", false),
-                    ("マスカット", true), ("花梨", true), ("パッションフルーツ", false), ("白桃", false),
-                    ("アプリコット", true), ("パイナップル", true), ("ライチ", false), ("バナナ", true),
-                    ("マンゴー", true)
-                ]),
-                makeCategory("花・植物", [
-                    ("スイカズラ", false), ("アカシア", false), ("白バラ", true), ("キンモクセイ", true),
-                    ("菩提樹", true), ("ミント", false), ("アニス", true), ("ヴェルヴェーヌ", false),
-                    ("草", false), ("タイム", true), ("フレッシュアーモンド", true), ("ヘーゼルナッツ", true)
-                ]),
-                makeCategory("その他", [
-                    ("石灰", false), ("火打石", true), ("貝殻", true), ("鉱物", true),
-                    ("海の香り", true), ("トースト", false), ("ヴァニラ", false), ("煙・薫製", true),
-                    ("シナモン", true), ("白胡椒", false), ("コリアンダー", true), ("丁字", false),
-                    ("香木", true), ("ジンジャーブレッド", true), ("ペトロール", true), ("パン・ド・ミ", true),
-                    ("乳製品", true), ("フェノール", true), ("麝香", true), ("花の蜜", true),
-                    ("硫黄", true), ("ワックス", true), ("蜜蝋", true), ("蜂蜜", false)
-                ])
-            ]
-        } else if wineType == "ロゼ" {
-            return [
-                makeCategory("果実", [
-                    ("ストロベリー", false), ("ラズベリー", false), ("チェリー", false),
-                    ("赤スグリ", true), ("桃", false), ("柑橘類", false)
-                ]),
-                makeCategory("花・植物", [
-                    ("ローズ", false), ("ゼラニウム", true), ("グリーンリーフ", true), ("アカシア", true)
-                ]),
-                makeCategory("その他", [
-                    ("キャンディ", false), ("白コショウ", true), ("ミネラル", true), ("ハチミツ", false)
-                ])
-            ]
-        } else if wineType == "オレンジ" {
-            return [
-                makeCategory("果実", [
-                    ("オレンジピール", false), ("アプリコット", false), ("ドライフルーツ", true),
-                    ("マーマレード", true), ("洋梨", false)
-                ]),
-                makeCategory("花・植物", [
-                    ("カモミール", false), ("ドライフラワー", true), ("紅茶の葉", false), ("ハーブ", false)
-                ]),
-                makeCategory("その他", [
-                    ("ナッツ", false), ("スパイス", false), ("ハチミツ", false), ("酵母", true),
-                    ("鉱物", true), ("トースト", false)
-                ])
-            ]
-        } else {
-            return [
-                makeCategory("果実", [
-                    ("イチゴ", false), ("ラズベリー", false), ("ブルーベリー", false), ("カシス", false),
-                    ("ブラックベリー", false), ("ブラックチェリー", true), ("干しプラム", true), ("乾燥イチジク", true)
-                ]),
-                makeCategory("花・植物", [
-                    ("バラ", false), ("スミレ", false), ("牡丹", true), ("ゼラニウム", true),
-                    ("ピーマン", true), ("トマト", true), ("黒オリーブ", true), ("メントール", true),
-                    ("シダ", true), ("ローリエ", true), ("杉", true), ("針葉樹", true),
-                    ("ユーカリ", true), ("ドライハーブ", false)
-                ]),
-                makeCategory("その他", [
-                    ("タバコ", true), ("紅茶", false), ("スーボア", true), ("キノコ", false),
-                    ("トリュフ", true), ("黒胡椒", false), ("丁子", true), ("シナモン", false),
-                    ("ナツメグ", true), ("甘草", true), ("ヴァニラ", false), ("ロースト", false),
-                    ("コーヒー", false), ("チョコレート", false), ("煙・薫製", true), ("動物的なニュアンス", true),
-                    ("鉄分", true), ("生肉", true), ("グリエ", true), ("乾いた肉", true),
-                    ("なめし皮", true), ("樹脂", true), ("ヨード", true), ("ランシオ", true)
-                ])
-            ]
+        switch wineType {
+        case "白", "スパークリング":
+            return whiteOrSparklingWineAromaCategories
+        case "ロゼ":
+            return roseWineAromaCategories
+        case "オレンジ":
+            return orangeWineAromaCategories
+        default:
+            return redWineAromaCategories
         }
     }
+
+    private static let whiteOrSparklingWineAromaCategories: [AromaCategory] = [
+        makeCategory("果実", [
+            ("柑橘類", false), ("青リンゴ", false), ("リンゴ", false), ("洋梨", false),
+            ("マスカット", true), ("花梨", true), ("パッションフルーツ", false), ("白桃", false),
+            ("アプリコット", true), ("パイナップル", true), ("ライチ", false), ("バナナ", true),
+            ("マンゴー", true)
+        ]),
+        makeCategory("花・植物", [
+            ("スイカズラ", false), ("アカシア", false), ("白バラ", true), ("キンモクセイ", true),
+            ("菩提樹", true), ("ミント", false), ("アニス", true), ("ヴェルヴェーヌ", false),
+            ("草", false), ("タイム", true), ("フレッシュアーモンド", true), ("ヘーゼルナッツ", true)
+        ]),
+        makeCategory("その他", [
+            ("石灰", false), ("火打石", true), ("貝殻", true), ("鉱物", true),
+            ("海の香り", true), ("トースト", false), ("ヴァニラ", false), ("煙・薫製", true),
+            ("シナモン", true), ("白胡椒", false), ("コリアンダー", true), ("丁字", false),
+            ("香木", true), ("ジンジャーブレッド", true), ("ペトロール", true), ("パン・ド・ミ", true),
+            ("乳製品", true), ("フェノール", true), ("麝香", true), ("花の蜜", true),
+            ("硫黄", true), ("ワックス", true), ("蜜蝋", true), ("蜂蜜", false)
+        ])
+    ]
+
+    private static let roseWineAromaCategories: [AromaCategory] = [
+        makeCategory("果実", [
+            ("ストロベリー", false), ("ラズベリー", false), ("チェリー", false),
+            ("赤スグリ", true), ("桃", false), ("柑橘類", false)
+        ]),
+        makeCategory("花・植物", [
+            ("ローズ", false), ("ゼラニウム", true), ("グリーンリーフ", true), ("アカシア", true)
+        ]),
+        makeCategory("その他", [
+            ("キャンディ", false), ("白コショウ", true), ("ミネラル", true), ("ハチミツ", false)
+        ])
+    ]
+
+    private static let orangeWineAromaCategories: [AromaCategory] = [
+        makeCategory("果実", [
+            ("オレンジピール", false), ("アプリコット", false), ("ドライフルーツ", true),
+            ("マーマレード", true), ("洋梨", false)
+        ]),
+        makeCategory("花・植物", [
+            ("カモミール", false), ("ドライフラワー", true), ("紅茶の葉", false), ("ハーブ", false)
+        ]),
+        makeCategory("その他", [
+            ("ナッツ", false), ("スパイス", false), ("ハチミツ", false), ("酵母", true),
+            ("鉱物", true), ("トースト", false)
+        ])
+    ]
+
+    private static let redWineAromaCategories: [AromaCategory] = [
+        makeCategory("果実", [
+            ("イチゴ", false), ("ラズベリー", false), ("ブルーベリー", false), ("カシス", false),
+            ("ブラックベリー", false), ("ブラックチェリー", true), ("干しプラム", true), ("乾燥イチジク", true)
+        ]),
+        makeCategory("花・植物", [
+            ("バラ", false), ("スミレ", false), ("牡丹", true), ("ゼラニウム", true),
+            ("ピーマン", true), ("トマト", true), ("黒オリーブ", true), ("メントール", true),
+            ("シダ", true), ("ローリエ", true), ("杉", true), ("針葉樹", true),
+            ("ユーカリ", true), ("ドライハーブ", false)
+        ]),
+        makeCategory("その他", [
+            ("タバコ", true), ("紅茶", false), ("スーボア", true), ("キノコ", false),
+            ("トリュフ", true), ("黒胡椒", false), ("丁子", true), ("シナモン", false),
+            ("ナツメグ", true), ("甘草", true), ("ヴァニラ", false), ("ロースト", false),
+            ("コーヒー", false), ("チョコレート", false), ("煙・薫製", true), ("動物的なニュアンス", true),
+            ("鉄分", true), ("生肉", true), ("グリエ", true), ("乾いた肉", true),
+            ("なめし皮", true), ("樹脂", true), ("ヨード", true), ("ランシオ", true)
+        ])
+    ]
 
     private static let sakeAromaCategories: [AromaCategory] = [
         makeCategory("果実", [
