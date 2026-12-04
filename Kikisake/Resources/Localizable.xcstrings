@@ -107,6 +107,22 @@
         }
       }
     },
+    "「%@」の図鑑を %d/%d 産地（%.0f%%）達成" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$d/%3$d (%4$.0f%%) Regions Completed in \\\"%1$@\\\" Collection"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%1$@」の図鑑を %2$d/%3$d 産地（%4$.0f％）達成"
+          }
+        }
+      }
+    },
     "「%@」の移動先を選択してください。" : {
       "localizations" : {
         "en" : {
@@ -163,6 +179,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Let's create a new record from the \"Add\" tab."
+          }
+        }
+      }
+    },
+    "【Kikisake スタイルバッジ】%@の「%@」（%@）を獲得しました！（%d/%d産地達成） #Kikisake" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "【Kikisake Style Badge】Unlocked \\\"%2$@\\\" (%3$@) for %1$@! (%4$d/%5$d regions) #Kikisake"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "【Kikisake スタイルバッジ】%1$@の「%2$@」（%3$@）を獲得しました！（%4$d/%5$d産地達成） #Kikisake"
           }
         }
       }
@@ -283,6 +315,22 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$d本"
+          }
+        }
+      }
+    },
+    "%@ • %d / %d 産地達成 (%.0f%%)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ • %2$d / %3$d Regions (%4$.0f%)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ • %2$d / %3$d 産地達成 (%4$.0f％)"
           }
         }
       }
@@ -681,6 +729,22 @@
         }
       }
     },
+    "1産地以上でブロンズ、50%以上でシルバー、80%以上でゴールド、100%コンプリートでプラチナバッジが解除されます。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Bronze at 1+ region, Silver at 50%+, Gold at 80%+, and Platinum at 100% completion."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1産地以上でブロンズ、50％以上でシルバー、80％以上でゴールド、100％コンプリートでプラチナバッジが解除されます。"
+          }
+        }
+      }
+    },
     "1種以上でブロンズ、50%以上でシルバー、80%以上でゴールド、100%コンプリートでプラチナバッジが解除されます。" : {
       "localizations" : {
         "en" : {
@@ -1029,6 +1093,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share Badge Card on SNS"
+          }
+        }
+      }
+    },
+    "SNSでバッジをシェア" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Badge on SNS"
           }
         }
       }
@@ -4615,6 +4689,16 @@
         }
       }
     },
+    "スタイルバッジシェア" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Style Badge"
+          }
+        }
+      }
+    },
     "スタヴァンゲル" : {
       "localizations" : {
         "en" : {
@@ -7215,6 +7299,16 @@
         }
       }
     },
+    "ビアスタイルバッジ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beer Style Badges"
+          }
+        }
+      }
+    },
     "ビアスタイルを自由入力 (例: IPA)" : {
       "localizations" : {
         "en" : {
@@ -7611,6 +7705,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grape Varieties & Blend Guess"
+          }
+        }
+      }
+    },
+    "ブドウ品種バッジ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grape Variety Badges"
           }
         }
       }
@@ -8887,6 +8991,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Master of Wine"
+          }
+        }
+      }
+    },
+    "まだスタイルバッジを解除していません" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Style Badges Unlocked Yet"
           }
         }
       }
@@ -10787,12 +10901,12 @@
         }
       }
     },
-    "主要品種と王道産地の基礎をマスター" : {
+    "主要品種と産地の基礎をマスター" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mastering the Basics of Major Varieties & Classic Regions"
+            "value" : "Master the fundamentals of key varieties and regions"
           }
         }
       }
@@ -12547,6 +12661,16 @@
         }
       }
     },
+    "品種" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variety"
+          }
+        }
+      }
+    },
     "品種・米・スタイル（複数選択可）" : {
       "localizations" : {
         "en" : {
@@ -12653,16 +12777,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Collection Filter"
-          }
-        }
-      }
-    },
-    "図鑑達成" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collection Progress"
           }
         }
       }
@@ -17905,16 +18019,6 @@
         }
       }
     },
-    "解除済み産地バッジ" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlocked Region Badges"
-          }
-        }
-      }
-    },
     "言語 / Language" : {
       "localizations" : {
         "en" : {
@@ -18645,6 +18749,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sake Rice Guess"
+          }
+        }
+      }
+    },
+    "酒米バッジ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sake Rice Badges"
           }
         }
       }

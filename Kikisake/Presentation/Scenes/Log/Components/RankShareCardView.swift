@@ -105,7 +105,7 @@ public enum ShareAchievementContent {
         case .element(let badge):
             let tierName = badge.achievedTier?.tierName ?? ""
             return String(
-                format: String(localized: "【Kikisake 王道バッジ】%@の「%@」（%@）を獲得しました！（%d/%d産地達成） #Kikisake"),
+                format: String(localized: "【Kikisake スタイルバッジ】%@の「%@」（%@）を獲得しました！（%d/%d産地達成） #Kikisake"),
                 badge.category.displayName,
                 badge.badgeTitle,
                 tierName,

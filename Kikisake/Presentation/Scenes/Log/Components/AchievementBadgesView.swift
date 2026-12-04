@@ -16,7 +16,7 @@ private struct BadgeShareSheetTarget: Identifiable {
     let elementBadge: ElementAchievementBadge?
 }
 
-/// コンプリート図鑑のランクバッジ・産地別アチーブメントバッジ・王道バッジを管理・閲覧する画面
+/// コンプリート図鑑のランクバッジ・産地別アチーブメントバッジ・スタイルバッジを管理・閲覧する画面
 public struct AchievementBadgesView: View {
     let allLogs: [TastingLog]
     @Bindable var logViewModel: LogViewModel
@@ -536,7 +536,7 @@ public struct AchievementBadgesView: View {
                                 )
                             }
                         } label: {
-                            Label(String(localized: "SNSで王道バッジをシェア"), systemImage: "square.and.arrow.up")
+                            Label(String(localized: "SNSでバッジをシェア"), systemImage: "square.and.arrow.up")
                                 .fontWeight(.bold)
                                 .frame(maxWidth: .infinity)
                                 .padding()

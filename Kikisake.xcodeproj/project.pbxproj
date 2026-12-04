@@ -11,9 +11,6 @@
 		D90441E7307E817B00EF4807 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90441E2307E817B00EF4807 /* MainTabView.swift */; };
 		D90441E9307E817B00EF4807 /* KikisakeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90441E4307E817B00EF4807 /* KikisakeApp.swift */; };
 		D90441F3307E83F600EF4807 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90441F2307E83F600EF4807 /* AppState.swift */; };
-		D9044207307E84AC00EF4807 /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044206307E84AC00EF4807 /* Date+Extension.swift */; };
-		D9044209307E84B900EF4807 /* View+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044208307E84B900EF4807 /* View+Extension.swift */; };
-		D904420B307E84C300EF4807 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904420A307E84C300EF4807 /* Color+Extension.swift */; };
 		D904420D307E84CD00EF4807 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904420C307E84CD00EF4807 /* Formatters.swift */; };
 		D904420F307E84D800EF4807 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904420E307E84D800EF4807 /* Logger.swift */; };
 		D9044211307E84E100EF4807 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044210307E84E100EF4807 /* AppConstants.swift */; };
@@ -23,8 +20,6 @@
 		D9044219307E851200EF4807 /* BeverageRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044218307E851200EF4807 /* BeverageRepository.swift */; };
 		D904421B307E851F00EF4807 /* TastingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904421A307E851F00EF4807 /* TastingRepository.swift */; };
 		D904421D307E852C00EF4807 /* BeverageCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904421C307E852C00EF4807 /* BeverageCategory.swift */; };
-		D904421F307E853700EF4807 /* CalculateAnalyticsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904421E307E853700EF4807 /* CalculateAnalyticsUseCase.swift */; };
-		D9044221307E854100EF4807 /* ConsumeBeverageUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044220307E854100EF4807 /* ConsumeBeverageUseCase.swift */; };
 		D9044223307E856F00EF4807 /* CustomSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9044222307E856F00EF4807 /* CustomSlider.swift */; };
 		D904422B307E859300EF4807 /* BeverageCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904422A307E859300EF4807 /* BeverageCardView.swift */; };
 		D904422D307E85A000EF4807 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D904422C307E85A000EF4807 /* LogView.swift */; };
@@ -102,6 +97,8 @@
 		D9FB6D2330B7E48400D105C9 /* AddBlindResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2230B7E48400D105C9 /* AddBlindResultView.swift */; };
 		D9FB6D2530B94AF600D105C9 /* BlindAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2430B94AF600D105C9 /* BlindAnalyticsView.swift */; };
 		D9FB6D2730BB01C700D105C9 /* AchievementBadgesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2630BB01C700D105C9 /* AchievementBadgesView.swift */; };
+		D9FB6D2930C2890500D105C9 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2830C2890500D105C9 /* Extensions.swift */; };
+		D9FB6D2B30C2899B00D105C9 /* UseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FB6D2A30C2899B00D105C9 /* UseCases.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -110,9 +107,6 @@
 		D90441E2307E817B00EF4807 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		D90441E4307E817B00EF4807 /* KikisakeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KikisakeApp.swift; sourceTree = "<group>"; };
 		D90441F2307E83F600EF4807 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
-		D9044206307E84AC00EF4807 /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
-		D9044208307E84B900EF4807 /* View+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extension.swift"; sourceTree = "<group>"; };
-		D904420A307E84C300EF4807 /* Color+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extension.swift"; sourceTree = "<group>"; };
 		D904420C307E84CD00EF4807 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		D904420E307E84D800EF4807 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		D9044210307E84E100EF4807 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
@@ -122,8 +116,6 @@
 		D9044218307E851200EF4807 /* BeverageRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeverageRepository.swift; sourceTree = "<group>"; };
 		D904421A307E851F00EF4807 /* TastingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TastingRepository.swift; sourceTree = "<group>"; };
 		D904421C307E852C00EF4807 /* BeverageCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeverageCategory.swift; sourceTree = "<group>"; };
-		D904421E307E853700EF4807 /* CalculateAnalyticsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculateAnalyticsUseCase.swift; sourceTree = "<group>"; };
-		D9044220307E854100EF4807 /* ConsumeBeverageUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsumeBeverageUseCase.swift; sourceTree = "<group>"; };
 		D9044222307E856F00EF4807 /* CustomSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomSlider.swift; sourceTree = "<group>"; };
 		D904422A307E859300EF4807 /* BeverageCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeverageCardView.swift; sourceTree = "<group>"; };
 		D904422C307E85A000EF4807 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
@@ -202,6 +194,8 @@
 		D9FB6D2230B7E48400D105C9 /* AddBlindResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBlindResultView.swift; sourceTree = "<group>"; };
 		D9FB6D2430B94AF600D105C9 /* BlindAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlindAnalyticsView.swift; sourceTree = "<group>"; };
 		D9FB6D2630BB01C700D105C9 /* AchievementBadgesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBadgesView.swift; sourceTree = "<group>"; };
+		D9FB6D2830C2890500D105C9 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		D9FB6D2A30C2899B00D105C9 /* UseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UseCases.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -332,9 +326,7 @@
 		D90441F6307E841400EF4807 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
-				D9044206307E84AC00EF4807 /* Date+Extension.swift */,
-				D9044208307E84B900EF4807 /* View+Extension.swift */,
-				D904420A307E84C300EF4807 /* Color+Extension.swift */,
+				D9FB6D2830C2890500D105C9 /* Extensions.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -371,8 +363,7 @@
 		D90441FA307E844000EF4807 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
-				D904421E307E853700EF4807 /* CalculateAnalyticsUseCase.swift */,
-				D9044220307E854100EF4807 /* ConsumeBeverageUseCase.swift */,
+				D9FB6D2A30C2899B00D105C9 /* UseCases.swift */,
 			);
 			path = UseCases;
 			sourceTree = "<group>";
@@ -834,10 +825,8 @@
 				D9FB6CFC30B1CA2B00D105C9 /* ImagePickerView.swift in Sources */,
 				D95082573090D95D0045BF8E /* BackupDTOs.swift in Sources */,
 				D950825B309228190045BF8E /* BottleMattingHelper.swift in Sources */,
-				D904420B307E84C300EF4807 /* Color+Extension.swift in Sources */,
 				D9FB6D1F30B7E3E300D105C9 /* BlindTastingData.swift in Sources */,
 				D904424E3081A41E00EF4807 /* AddStep1GeneralInfoView.swift in Sources */,
-				D9044207307E84AC00EF4807 /* Date+Extension.swift in Sources */,
 				D9FB6D2130B7E46300D105C9 /* AddBlindGuessView.swift in Sources */,
 				D9FB6CFE30B1CA6700D105C9 /* StoragePickerWithGridMappingView.swift in Sources */,
 				D9044281308CF53B00EF4807 /* LocationSlotSelectionSheet.swift in Sources */,
@@ -849,6 +838,7 @@
 				D904421D307E852C00EF4807 /* BeverageCategory.swift in Sources */,
 				D95082593090D9720045BF8E /* BackupManager.swift in Sources */,
 				D9044271308AFA4E00EF4807 /* LogFilterSheet.swift in Sources */,
+				D9FB6D2930C2890500D105C9 /* Extensions.swift in Sources */,
 				D9FB6CF630B1844700D105C9 /* RankShareSheetView.swift in Sources */,
 				D9FB6D0230B1CC9600D105C9 /* InventoryLocationCardView.swift in Sources */,
 				D9508261309D8B530045BF8E /* TastingCustomizationManager.swift in Sources */,
@@ -859,10 +849,10 @@
 				D904424A307E865300EF4807 /* SettingsViewModel.swift in Sources */,
 				D9FB6CEC30B1602A00D105C9 /* BackupFileDocument.swift in Sources */,
 				D904F0AD30A7400C0046D409 /* CollectionBookView.swift in Sources */,
+				D9FB6D2B30C2899B00D105C9 /* UseCases.swift in Sources */,
 				D904425D3085D33000EF4807 /* TastingCardShareView.swift in Sources */,
 				D9044233307E85C300EF4807 /* AnalyticsView.swift in Sources */,
 				D90442613086031D00EF4807 /* MatrixAnalysisCardView.swift in Sources */,
-				D9044209307E84B900EF4807 /* View+Extension.swift in Sources */,
 				D9044289308F136400EF4807 /* PaywallView.swift in Sources */,
 				D90441E7307E817B00EF4807 /* MainTabView.swift in Sources */,
 				D904425F308602FD00EF4807 /* TasteRadarCardView.swift in Sources */,
@@ -878,7 +868,6 @@
 				D9044246307E863A00EF4807 /* InventoryViewModel.swift in Sources */,
 				D9044248307E864800EF4807 /* SettingsView.swift in Sources */,
 				D9FB6CF430B1842300D105C9 /* CollectionItemDetailSheet.swift in Sources */,
-				D904421F307E853700EF4807 /* CalculateAnalyticsUseCase.swift in Sources */,
 				D9FB6D2330B7E48400D105C9 /* AddBlindResultView.swift in Sources */,
 				D90441E9307E817B00EF4807 /* KikisakeApp.swift in Sources */,
 				D904F0B130A94F400046D409 /* RankShareCardView.swift in Sources */,
@@ -898,7 +887,6 @@
 				D904F0AF30A94F220046D409 /* CollectionRankModel.swift in Sources */,
 				D9044259308366C300EF4807 /* StorageLocation.swift in Sources */,
 				D9044237307E85DB00EF4807 /* AddFlowCoordinatorView.swift in Sources */,
-				D9044221307E854100EF4807 /* ConsumeBeverageUseCase.swift in Sources */,
 				D9044244307E863000EF4807 /* InventoryView.swift in Sources */,
 				D950825D309C39C80045BF8E /* BeveragePresetOptions.swift in Sources */,
 				D9FB6D2730BB01C700D105C9 /* AchievementBadgesView.swift in Sources */,
@@ -1044,7 +1032,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 46;
+				CURRENT_PROJECT_VERSION = 47;
 				DEVELOPMENT_TEAM = D86GFNUD35;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1065,7 +1053,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.45;
+				MARKETING_VERSION = 1.46;
 				PRODUCT_BUNDLE_IDENTIFIER = com.suzuki.kenichiro.Kikisake;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1088,7 +1076,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 46;
+				CURRENT_PROJECT_VERSION = 47;
 				DEVELOPMENT_TEAM = D86GFNUD35;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1109,7 +1097,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.45;
+				MARKETING_VERSION = 1.46;
 				PRODUCT_BUNDLE_IDENTIFIER = com.suzuki.kenichiro.Kikisake;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

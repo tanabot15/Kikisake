@@ -145,7 +145,7 @@ public final class LogViewModel {
         collectionTargetElementFilter = ""
     }
     
-    /// バッジ画面の「〇〇の図鑑項目を見る」から王道要素（品種・酒米・スタイル）で絞り込む際のヘルパー
+    /// バッジ画面の「〇〇の図鑑項目を見る」から品種・酒米・スタイルで絞り込む際のヘルパー
     public func applyCollectionElementFilter(category: BeverageCategory, elementName: String) {
         collectionCategoryFilter = category
         collectionSelectedBadgeGroups.removeAll()

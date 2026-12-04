@@ -77,7 +77,7 @@ public struct CollectionRankBadge: Identifiable, Hashable {
                     tier: .bronze,
                     requiredCount: 10,
                     title: String(localized: "見習いソムリエ"),
-                    subtitle: String(localized: "主要品種と王道産地の基礎をマスター")
+                    subtitle: String(localized: "主要品種と産地の基礎をマスター")
                 ),
                 CollectionRankBadge(
                     category: .wine,
@@ -321,7 +321,7 @@ public enum RegionAchievementEvaluator {
     }
 }
 
-/// 王道ピックアップ要素（ブドウ品種・酒米・ビアスタイル）ごとの達成度に応じて解除されるアチーブメントバッジ
+/// ブドウ品種・酒米・ビアスタイルごとの達成度に応じて解除されるアチーブメントバッジ
 public struct ElementAchievementBadge: Identifiable, Hashable {
     public var id: String { "\(category.rawValue)_\(elementName)" }
     public let category: BeverageCategory

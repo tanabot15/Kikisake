@@ -64,7 +64,7 @@ public struct RankShareSheetView: View {
         if regionBadge != nil {
             return String(localized: "産地バッジシェア")
         } else if elementBadge != nil {
-            return String(localized: "王道バッジシェア")
+            return String(localized: "スタイルバッジシェア")
         } else {
             return String(localized: "称号・バッジ")
         }
@@ -86,7 +86,7 @@ public struct RankShareSheetView: View {
                         )
                     } else if let lockedElement = elementBadge {
                         lockedBadgePreviewSection(
-                            title: String(localized: "まだ王道バッジを解除していません"),
+                            title: String(localized: "まだスタイルバッジを解除していません"),
                             subjectName: lockedElement.elementName
                         )
                     } else if let firstBadge = allBadges.first {
